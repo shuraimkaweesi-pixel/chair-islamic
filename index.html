@@ -10,6 +10,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Ensure 6 tabs fit cleanly in the bottom navigation bar */
+  .bottom-nav a {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+</style>
 </head>
 <body>
 
@@ -114,7 +121,7 @@
     </div>
   </div>
 
-  <!-- FEATURES (CLEANED UP TO PREVENT DUPLICATION) -->
+  <!-- FEATURES -->
   <div class="explore-section">
     <h3 class="lang-element" style="color: #FFD700; margin-left: 15px;" data-en="Explore" data-lug="Noonya">Explore</h3>
     
@@ -139,7 +146,7 @@
             <span>📘</span> <span class="lang-element" data-en="Yasarnah Teach" data-lug="Yasarnah Omusomesa">Yasarnah Teach</span>
         </a>
     </div>
-</div>
+  </div>
 
   <!-- YOUTUBE -->
   <div class="card">
@@ -156,6 +163,7 @@
   <a href="hadith.html">📜<br><span class="lang-element" data-en="Hadith" data-lug="Hadithi">Hadith</span></a>
   <a href="prayer.html">🕌<br><span class="lang-element" data-en="Prayer" data-lug="Okusaala">Prayer</span></a>
   <a href="videos.html">🎥<br><span class="lang-element" data-en="Videos" data-lug="Vidiyo">Videos</span></a>
+  <a href="yasarnah.html">📘<br><span class="lang-element" data-en="Yasarnah" data-lug="Yasarnah">Yasarnah</span></a>
 </div>
 
 <script>
@@ -191,11 +199,10 @@ function updateGlobalUI() {
 
 function toggleGlobalLanguage() {
   currentLang = (currentLang === 'en') ? 'lug' : 'en';
-  localStorage.setItem('appLanguage', currentLang); // Remembers logic on future pages
+  localStorage.setItem('appLanguage', currentLang);
   updateGlobalUI();
 }
 
-// Ensure the page drops into the right translation state when opened
 document.addEventListener("DOMContentLoaded", () => {
   updateGlobalUI();
 });
