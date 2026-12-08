@@ -222,8 +222,11 @@ async function loadHadith() {
 }
 
 // ===============================
-// SURAH LIST & QURAN
+// SURAH LIST & QURAN (OFFLINE TEXT + OTA AUDIO)
 // ===============================
+let offlineQuranAr = null;
+let offlineQuranEn = null;
+
 function initSurahList() {
   const select = document.getElementById("surahSelect");
   if (!select) return;
@@ -249,12 +252,21 @@ async function loadSurah() {
   stopAllAudio();
 
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
+    // Load and keep the full cached editions in memory for instant offline access
+    if (!offlineQuranAr || !offlineQuranEn) {
+      const [resAr, resEn] = await Promise.all([
+        fetch("https://api.alquran.cloud/v1/quran/quran-uthmani"),
+        fetch("https://api.alquran.cloud/v1/quran/en.sahih")
+      ]);
+      if (!resAr.ok || !resEn.ok) throw new Error("Full Quran fetch failed");
+      const dataAr = await resAr.json();
+      const dataEn = await resEn.json();
+      offlineQuranAr = dataAr.data.surahs;
+      offlineQuranEn = dataEn.data.surahs;
+    }
 
-    const ar = data.data[0].ayahs;
-    const en = data.data[1].ayahs;
+    const ar = offlineQuranAr[num - 1].ayahs;
+    const en = offlineQuranEn[num - 1].ayahs;
     let html = "";
 
     for (let i = 0; i < ar.length; i++) {
@@ -266,8 +278,28 @@ async function loadSurah() {
     }
     if (quranText) quranText.innerHTML = html;
   } catch (err) {
-    console.log("Surah error:", err);
-    if (quranText) quranText.innerHTML = "Failed to load Surah";
+    // Fallback to single-Surah endpoint if full cache isn't ready yet
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+
+      const ar = data.data[0].ayahs;
+      const en = data.data[1].ayahs;
+      let html = "";
+
+      for (let i = 0; i < ar.length; i++) {
+        html += `
+        <div class="ayah" onclick="playAyah(${num},${i + 1},this)">
+          <div class="arabic">${ar[i].text} ﴿${i+1}﴾</div>
+          <div class="translation">${i + 1}. ${en[i].text}</div>
+        </div>`;
+      }
+      if (quranText) quranText.innerHTML = html;
+    } catch (fallbackErr) {
+      console.log("Surah error:", fallbackErr);
+      if (quranText) quranText.innerHTML = "Failed to load Surah offline. Connect once to finish caching.";
+    }
   }
 }
 
