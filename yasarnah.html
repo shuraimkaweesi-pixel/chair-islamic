@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yasarnah - Full Lessons</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
@@ -11,7 +12,7 @@
             color: #FFD700;
             margin: 0;
             padding: 20px;
-            padding-bottom: 80px; /* Extra space so floating tab doesn't cover buttons */
+            padding-bottom: 95px; /* Space for bottom-nav bar */
             text-align: center;
         }
 
@@ -101,39 +102,14 @@
         
         button#letterPlayBtn { background: #4CAF50; color: white; }
 
-        /* FLOATING HOME TAB */
-        #floatingHomeTab {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #1a1a1a;
-            color: #FFD700;
-            border: 2px solid #FFD700;
-            padding: 12px 18px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.2s;
-        }
-
-        #floatingHomeTab:hover,
-        #floatingHomeTab:active {
-            background: #FFD700;
-            color: #0f0f0f;
-            transform: scale(1.05);
+        /* Ensure 6 tabs fit cleanly on small mobile screens */
+        .bottom-nav a {
+            font-size: 11px;
+            padding: 6px 2px;
         }
     </style>
 </head>
 <body>
-
-<!-- Floating Home Tab -->
-<a href="index.html" id="floatingHomeTab">🏠 Home</a>
 
 <div class="header">
     <h1 id="darsTitle">Loading...</h1>
@@ -157,9 +133,19 @@
     <button onclick="stopLetterLesson()" style="background:#f44336; color:white;">⏸ Stop</button>
 </div>
 
+<!-- BOTTOM NAVIGATION (WITH HOME & YASARNAH ACTIVE) -->
+<div class="bottom-nav">
+  <a href="index.html">🏠<br><span>Home</span></a>
+  <a href="quran.html">📖<br><span>Quran</span></a>
+  <a href="hadith.html">📜<br><span>Hadith</span></a>
+  <a href="prayer.html">🕌<br><span>Prayer</span></a>
+  <a href="videos.html">🎥<br><span>Videos</span></a>
+  <a href="yasarnah.html" class="active">📘<br><span>Yasarnah</span></a>
+</div>
+
 <script>
 // ==========================================
-// FULL DATA: ADD ALL YOUR PAGES HERE
+// FULL DATA: ALL YASARNAH DARUSS
 // ==========================================
 const yasarnahPages = [
   {
@@ -396,9 +382,6 @@ const yasarnahPages = [
   }
 ];
 
-// =====================
-// APP STATE
-// =====================
 let currentDarsIndex = 0;
 let currentLetterIndex = null;
 let letterRepeat = 0;
@@ -406,22 +389,16 @@ let letterRepeatCount = 1;
 let isPlayingSequence = false;
 let currentAudio = null;
 
-// =====================
-// CORE LOGIC
-// =====================
-
 function loadDars(index) {
     stopLetterLesson();
     currentDarsIndex = index;
     const dars = yasarnahPages[index];
 
-    // Update UI Elements
     document.getElementById("darsTitle").innerText = dars.title;
     document.getElementById("darsInfo").innerText = dars.info;
     document.getElementById("darsCounter").innerText = `Page ${index + 1} / ${yasarnahPages.length}`;
     document.getElementById("letterProgress").innerText = "Tap any letter to hear it";
 
-    // Build Grid
     const box = document.getElementById("lessonBox");
     box.innerHTML = "";
     dars.letters.forEach((l, i) => {
@@ -454,7 +431,6 @@ function playCurrentLetter() {
     highlightLetter(currentLetterIndex);
     document.getElementById("letterProgress").innerText = `Playing: ${letter.name} (${letterRepeat + 1}/${letterRepeatCount})`;
 
-    // Audio Setup
     if (currentAudio) currentAudio.pause();
     currentAudio = new Audio(letter.file);
 
@@ -468,7 +444,6 @@ function playCurrentLetter() {
                 letterRepeat = 0;
                 setTimeout(playCurrentLetter, 600);
             } else {
-                // Done playing single letter
                 setTimeout(() => {
                     const el = document.getElementById(`letter-${currentLetterIndex}`);
                     if (el) el.classList.remove("active");
@@ -479,7 +454,6 @@ function playCurrentLetter() {
 
     currentAudio.play().catch(e => {
         console.error("Audio error:", e);
-        // Fallback to browser Speech Synthesis if file is missing
         useSpeechFallback(letter.a);
     });
 }
@@ -503,10 +477,6 @@ function useSpeechFallback(text) {
     };
     speechSynthesis.speak(utter);
 }
-
-// =====================
-// NAVIGATION & CONTROLS
-// =====================
 
 function changeDars(step) {
     let newIndex = currentDarsIndex + step;
@@ -556,7 +526,6 @@ function highlightLetter(i) {
     if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// Load First Dars on Start
 window.onload = () => loadDars(0);
 </script>
 
