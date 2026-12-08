@@ -285,6 +285,16 @@ function stopAllAudio() {
   stopAdhan();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   isPlayingSequence = false;
+  isPlayingLetterSequence = false;
+  currentLetterIndex = null;
+  letterRepeat = 0;
+
+  const letterPlayBtn = document.getElementById("letterPlayBtn");
+  if (letterPlayBtn) {
+    letterPlayBtn.innerText = "▶ Play All";
+    letterPlayBtn.style.background = "#4CAF50";
+  }
+
   document.querySelectorAll(".ayah,.lesson").forEach(a => a.classList.remove("playing", "active"));
 }
 
@@ -475,7 +485,7 @@ function checkAdhanTime() {
 const yasarnahPages = [
   {
     title: "Dars 1: Alif - Yaa",
-    info: "Single Letters",
+    info: "Individual Letters",
     letters: [
       {a:"ا", name:"Alif", file:"blog/alif.mp3"},
       {a:"ب", name:"Ba", file:"blog/baa.mp3"},
@@ -484,12 +494,234 @@ const yasarnahPages = [
       {a:"ج", name:"Jim", file:"blog/jeem.mp3"},
       {a:"ح", name:"Ha", file:"blog/haa.mp3"},
       {a:"خ", name:"Kha", file:"blog/khaa.mp3"},
-      {a:"د", name:"Dal", file:"blog/daal.mp3"}
+      {a:"د", name:"Dal", file:"blog/daal.mp3"},
+      {a:"ذ", name:"Dhal", file:"blog/dhaal.mp3"},
+      {a:"ر", name:"Ra", file:"blog/raa.mp3"},
+      {a:"ز", name:"Zay", file:"blog/zaay.mp3"},
+      {a:"س", name:"Sin", file:"blog/seen.mp3"},
+      {a:"ش", name:"Shin", file:"blog/sheen.mp3"},
+      {a:"ص", name:"Swad", file:"blog/saad.mp3"},
+      {a:"ض", name:"Dthwad", file:"blog/daad.mp3"},
+      {a:"ط", name:"Twaa", file:"blog/twa.mp3"},
+      {a:"ظ", name:"thwa", file:"blog/thwa.mp3"},
+      {a:"ع", name:"Ain", file:"blog/ayn.mp3"},
+      {a:"غ", name:"Ghain", file:"blog/ghayn.mp3"},
+      {a:"ف", name:"Fa", file:"blog/faa.mp3"},
+      {a:"ق", name:"Qaf", file:"blog/qaaf.mp3"},
+      {a:"ك", name:"Kaf", file:"blog/kaaf.mp3"},
+      {a:"ل", name:"Lam", file:"blog/laam.mp3"},
+      {a:"م", name:"Mim", file:"blog/meem.mp3"},
+      {a:"ن", name:"Noon", file:"blog/noon.mp3"},
+      {a:"ه", name:"HHa", file:"blog/hha.mp3"},
+      {a:"و", name:"Waw", file:"blog/waaw.mp3"},
+      {a:"ي", name:"Yaa", file:"blog/yaa.mp3"}
+    ]
+  },
+  {
+    title: "Dars 2: Fatha",
+    info: "Short Vowel: Zabar",
+    letters: [
+      {a:"اَ", name:"Alif Fatha", file:"blog/alif_fatha.mp3"},
+      {a:"بَ", name:"Ba Fatha", file:"blog/ba_fatha.mp3"},
+      {a:"تَ", name:"Ta Fatha", file:"blog/ta_fatha.mp3"},
+      {a:"ثَ", name:"Tha Fatha", file:"blog/tha_fatha.mp3"},
+      {a:"جَ", name:"Jim Fatha", file:"blog/ja_fatha.mp3"},
+      {a:"حَ", name:"Ha Fatha", file:"blog/ha_fatha.mp3"},
+      {a:"خَ", name:"Kha Fatha", file:"blog/kha_fatha.mp3"},
+      {a:"دَ", name:"Dal Fatha", file:"blog/da_fatha.mp3"},
+      {a:"ذَ", name:"Dhal Fatha", file:"blog/dha_fatha.mp3"},
+      {a:"رَ", name:"Ra Fatha", file:"blog/ra_fatha.mp3"},
+      {a:"زَ", name:"Zay Fatha", file:"blog/za_fatha.mp3"},
+      {a:"سَ", name:"Sin Fatha", file:"blog/sa_fatha.mp3"},
+      {a:"شَ", name:"Shin Fatha", file:"blog/sha_fatha.mp3"},
+      {a:"صَ", name:"Swad Fatha", file:"blog/swa_fatha.mp3"},
+      {a:"ضَ", name:"Dthwad Fatha", file:"blog/dwa_fatha.mp3"},
+      {a:"طَ", name:"Twaa Fatha", file:"blog/twa_fatha.mp3"},
+      {a:"ظَ", name:"Thwa Fatha", file:"blog/thwa_fatha.mp3"},
+      {a:"عَ", name:"Ain Fatha", file:"blog/ayn_fatha.mp3"},
+      {a:"غَ", name:"Ghain Fatha", file:"blog/gha_fatha.mp3"},
+      {a:"فَ", name:"Fa Fatha", file:"blog/fa_fatha.mp3"},
+      {a:"قَ", name:"Qaf Fatha", file:"blog/qa_fatha.mp3"},
+      {a:"كَ", name:"Kaf Fatha", file:"blog/ka_fatha.mp3"},
+      {a:"لَ", name:"Lam Fatha", file:"blog/la_fatha.mp3"},
+      {a:"مَ", name:"Mim Fatha", file:"blog/ma_fatha.mp3"},
+      {a:"نَ", name:"Noon Fatha", file:"blog/na_fatha.mp3"},
+      {a:"هَ", name:"HHa Fatha", file:"blog/hha_fatha.mp3"},
+      {a:"وَ", name:"Waw Fatha", file:"blog/wa_fatha.mp3"},
+      {a:"يَ", name:"Yaa Fatha", file:"blog/ya_fatha.mp3"}
+    ]
+  },
+  {
+    title: "Dars 3: Kasra",
+    info: "Short Vowel: Zair",
+    letters: [
+      {a:"اِ", name:"Alif Kasra", file:"blog/alif_kasra.mp3"},
+      {a:"بِ", name:"Ba Kasra", file:"blog/ba_kasra.mp3"},
+      {a:"تِ", name:"Ta Kasra", file:"blog/ta_kasra.mp3"},
+      {a:"ثِ", name:"Tha Kasra", file:"blog/tha_kasra.mp3"},
+      {a:"جِ", name:"Jim Kasra", file:"blog/ja_kasra.mp3"},
+      {a:"حِ", name:"Ha Kasra", file:"blog/ha_kasra.mp3"},
+      {a:"خِ", name:"Kha Kasra", file:"blog/kha_kasra.mp3"},
+      {a:"دِ", name:"Dal Kasra", file:"blog/da_kasra.mp3"},
+      {a:"ذِ", name:"Dhal Kasra", file:"blog/dha_kasra.mp3"},
+      {a:"رِ", name:"Ra Kasra", file:"blog/ra_kasra.mp3"},
+      {a:"زِ", name:"Zay Kasra", file:"blog/za_kasra.mp3"},
+      {a:"سِ", name:"Sin Kasra", file:"blog/sa_kasra.mp3"},
+      {a:"شِ", name:"Shin Kasra", file:"blog/sha_kasra.mp3"},
+      {a:"صِ", name:"Swad Kasra", file:"blog/swa_kasra.mp3"},
+      {a:"ضِ", name:"Dthwad Kasra", file:"blog/dwa_kasra.mp3"},
+      {a:"طِ", name:"Twaa Kasra", file:"blog/twa_kasra.mp3"},
+      {a:"ظِ", name:"Thwa Kasra", file:"blog/thwa_kasra.mp3"},
+      {a:"عِ", name:"Ain Kasra", file:"blog/ayn_kasra.mp3"},
+      {a:"غِ", name:"Ghain Kasra", file:"blog/gha_kasra.mp3"},
+      {a:"فِ", name:"Fa Kasra", file:"blog/fa_kasra.mp3"},
+      {a:"قِ", name:"Qaf Kasra", file:"blog/qa_kasra.mp3"},
+      {a:"كِ", name:"Kaf Kasra", file:"blog/ka_kasra.mp3"},
+      {a:"لِ", name:"Lam Kasra", file:"blog/la_kasra.mp3"},
+      {a:"مِ", name:"Mim Kasra", file:"blog/ma_kasra.mp3"},
+      {a:"نِ", name:"Noon Kasra", file:"blog/na_kasra.mp3"},
+      {a:"هِ", name:"HHa Kasra", file:"blog/hha_kasra.mp3"},
+      {a:"وِ", name:"Waw Kasra", file:"blog/wa_kasra.mp3"},
+      {a:"يِ", name:"Yaa Kasra", file:"blog/ya_kasra.mp3"}
+    ]
+  },
+  {
+    title: "Dars 4: Damma",
+    info: "Short Vowel: Pesh",
+    letters: [
+      {a:"اُ", name:"Alif Damma", file:"blog/alif_damma.mp3"},
+      {a:"بُ", name:"Ba Damma", file:"blog/ba_damma.mp3"},
+      {a:"تُ", name:"Ta Damma", file:"blog/ta_damma.mp3"},
+      {a:"ثُ", name:"Tha Damma", file:"blog/tha_damma.mp3"},
+      {a:"جُ", name:"Jim Damma", file:"blog/ja_damma.mp3"},
+      {a:"حُ", name:"Ha Damma", file:"blog/ha_damma.mp3"},
+      {a:"خُ", name:"Kha Damma", file:"blog/kha_damma.mp3"},
+      {a:"دُ", name:"Dal Damma", file:"blog/da_damma.mp3"},
+      {a:"ذُ", name:"Dhal Damma", file:"blog/dha_damma.mp3"},
+      {a:"رُ", name:"Ra Damma", file:"blog/ra_damma.mp3"},
+      {a:"زُ", name:"Zay Damma", file:"blog/za_damma.mp3"},
+      {a:"سُ", name:"Sin Damma", file:"blog/sa_damma.mp3"},
+      {a:"شُ", name:"Shin Damma", file:"blog/sha_damma.mp3"},
+      {a:"صُ", name:"Swad Damma", file:"blog/swa_damma.mp3"},
+      {a:"ضُ", name:"Dthwad Damma", file:"blog/dwa_damma.mp3"},
+      {a:"طُ", name:"Twaa Damma", file:"blog/twa_damma.mp3"},
+      {a:"ظُ", name:"Thwa Damma", file:"blog/thwa_damma.mp3"},
+      {a:"عُ", name:"Ain Damma", file:"blog/ayn_damma.mp3"},
+      {a:"غُ", name:"Ghain Damma", file:"blog/gha_damma.mp3"},
+      {a:"فُ", name:"Fa Damma", file:"blog/fa_damma.mp3"},
+      {a:"قُ", name:"Qaf Damma", file:"blog/qa_damma.mp3"},
+      {a:"كُ", name:"Kaf Damma", file:"blog/ka_damma.mp3"},
+      {a:"لُ", name:"Lam Damma", file:"blog/la_damma.mp3"},
+      {a:"مُ", name:"Mim Damma", file:"blog/ma_damma.mp3"},
+      {a:"نُ", name:"Noon Damma", file:"blog/na_damma.mp3"},
+      {a:"هُ", name:"HHa Damma", file:"blog/hha_damma.mp3"},
+      {a:"وُ", name:"Waw Damma", file:"blog/wa_damma.mp3"},
+      {a:"يُ", name:"Yaa Damma", file:"blog/ya_damma.mp3"}
+    ]
+  },
+  {
+    title: "Dars 5: Tanween",
+    info: "Double Vowels (An, In, Un)",
+    letters: [
+      {a:"اً", name:"An", file:"blog/alif_tanween_an.mp3"},
+      {a:"اٍ", name:"In", file:"blog/alif_tanween_in.mp3"},
+      {a:"اٌ", name:"Un", file:"blog/alif_tanween_un.mp3"},
+      {a:"بً", name:"Ban", file:"blog/ba_tanween_an.mp3"},
+      {a:"بٍ", name:"Bin", file:"blog/ba_tanween_in.mp3"},
+      {a:"بٌ", name:"Bun", file:"blog/ba_tanween_un.mp3"},
+      {a:"تً", name:"Tan", file:"blog/ta_tanween_an.mp3"},
+      {a:"تٍ", name:"Tin", file:"blog/ta_tanween_in.mp3"},
+      {a:"تٌ", name:"Tun", file:"blog/ta_tanween_un.mp3"},
+      {a:"ثً", name:"Than", file:"blog/tha_tanween_an.mp3"},
+      {a:"ثٍ", name:"Thin", file:"blog/tha_tanween_in.mp3"},
+      {a:"ثٌ", name:"Thun", file:"blog/tha_tanween_un.mp3"},
+      {a:"جً", name:"Jan", file:"blog/ja_tanween_an.mp3"},
+      {a:"جٍ", name:"Jin", file:"blog/ja_tanween_in.mp3"},
+      {a:"جٌ", name:"Jun", file:"blog/ja_tanween_un.mp3"},
+      {a:"حً", name:"Han", file:"blog/ha_tanween_an.mp3"},
+      {a:"حٍ", name:"Hin", file:"blog/ha_tanween_in.mp3"},
+      {a:"حٌ", name:"Hun", file:"blog/ha_tanween_un.mp3"}
+    ]
+  },
+  {
+    title: "Dars 6: Sukoon (Jazm)",
+    info: "Joining Consonant Sounds",
+    letters: [
+      {a:"اَبْ", name:"Ab", file:"blog/ab.mp3"},
+      {a:"اِبْ", name:"Ib", file:"blog/ib.mp3"},
+      {a:"اُبْ", name:"Ub", file:"blog/ub.mp3"},
+      {a:"اَتْ", name:"At", file:"blog/at.mp3"},
+      {a:"اِتْ", name:"It", file:"blog/it.mp3"},
+      {a:"اُتْ", name:"Ut", file:"blog/ut.mp3"},
+      {a:"اَجْ", name:"Aj", file:"blog/aj.mp3"},
+      {a:"اِجْ", name:"Ij", file:"blog/ij.mp3"},
+      {a:"اُجْ", name:"Uj", file:"blog/uj.mp3"},
+      {a:"اَدْ", name:"Ad", file:"blog/ad.mp3"},
+      {a:"اِدْ", name:"Id", file:"blog/id.mp3"},
+      {a:"اُدْ", name:"Ud", file:"blog/ud.mp3"},
+      {a:"اَسْ", name:"As", file:"blog/as.mp3"},
+      {a:"اِسْ", name:"Is", file:"blog/is.mp3"},
+      {a:"اُسْ", name:"Us", file:"blog/us.mp3"},
+      {a:"اَمْ", name:"Am", file:"blog/am.mp3"},
+      {a:"اِمْ", name:"Im", file:"blog/im.mp3"},
+      {a:"اُمْ", name:"Um", file:"blog/um.mp3"}
+    ]
+  },
+  {
+    title: "Dars 7: Madd",
+    info: "Long Vowels (Alif, Waw, Yaa)",
+    letters: [
+      {a:"بَا", name:"Baa", file:"blog/baa_madd.mp3"},
+      {a:"بِي", name:"Bii", file:"blog/bii_madd.mp3"},
+      {a:"بُو", name:"Buu", file:"blog/buu_madd.mp3"},
+      {a:"تَا", name:"Taa", file:"blog/taa_madd.mp3"},
+      {a:"تِي", name:"Tii", file:"blog/tii_madd.mp3"},
+      {a:"تُو", name:"Tuu", file:"blog/tuu_madd.mp3"},
+      {a:"جَا", name:"Jaa", file:"blog/jaa_madd.mp3"},
+      {a:"جِي", name:"Jii", file:"blog/jii_madd.mp3"},
+      {a:"جُو", name:"Juu", file:"blog/juu_madd.mp3"},
+      {a:"سَا", name:"Saa", file:"blog/saa_madd.mp3"},
+      {a:"سِي", name:"Sii", file:"blog/sii_madd.mp3"},
+      {a:"سُو", name:"Suu", file:"blog/suu_madd.mp3"},
+      {a:"مَا", name:"Maa", file:"blog/maa_madd.mp3"},
+      {a:"مِي", name:"Mii", file:"blog/mii_madd.mp3"},
+      {a:"مُو", name:"Muu", file:"blog/muu_madd.mp3"},
+      {a:"نَا", name:"Naa", file:"blog/naa_madd.mp3"},
+      {a:"نِي", name:"Nii", file:"blog/nii_madd.mp3"},
+      {a:"نُو", name:"Nuu", file:"blog/nuu_madd.mp3"}
+    ]
+  },
+  {
+    title: "Dars 8: Shaddah",
+    info: "Doubled / Stressed Letters",
+    letters: [
+      {a:"اَبَّ", name:"Abba", file:"blog/abba.mp3"},
+      {a:"اَبِّ", name:"Abbi", file:"blog/abbi.mp3"},
+      {a:"اَبُّ", name:"Abbu", file:"blog/abbu.mp3"},
+      {a:"اَتَّ", name:"Atta", file:"blog/atta.mp3"},
+      {a:"اَتِّ", name:"Atti", file:"blog/atti.mp3"},
+      {a:"اَتُّ", name:"Attu", file:"blog/attu.mp3"},
+      {a:"اَجَّ", name:"Ajja", file:"blog/ajja.mp3"},
+      {a:"اَجِّ", name:"Ajji", file:"blog/ajji.mp3"},
+      {a:"اَجُّ", name:"Ajju", file:"blog/ajju.mp3"},
+      {a:"اَرَّ", name:"Arra", file:"blog/arra.mp3"},
+      {a:"اَرِّ", name:"Arri", file:"blog/arri.mp3"},
+      {a:"اَرُّ", name:"Arru", file:"blog/arru.mp3"},
+      {a:"اَمَّ", name:"Amma", file:"blog/amma.mp3"},
+      {a:"اَمِّ", name:"Ammi", file:"blog/ammi.mp3"},
+      {a:"اَمُّ", name:"Ammu", file:"blog/ammu.mp3"},
+      {a:"اَنَّ", name:"Anna", file:"blog/anna.mp3"},
+      {a:"اَنِّ", name:"Anni", file:"blog/anni.mp3"},
+      {a:"اَنُّ", name:"Annu", file:"blog/annu.mp3"}
     ]
   }
 ];
 
 let currentDarsIndex = 0;
+let currentLetterIndex = null;
+let letterRepeat = 0;
+let letterRepeatCount = 1;
+let isPlayingLetterSequence = false;
 
 function initLetters() {
   const darsTitle = document.getElementById("darsTitle");
@@ -505,11 +737,13 @@ function loadDars(index) {
   const titleEl = document.getElementById("darsTitle");
   const infoEl = document.getElementById("darsInfo");
   const counterEl = document.getElementById("darsCounter");
+  const progressEl = document.getElementById("letterProgress");
   const box = document.getElementById("lessonBox");
 
   if (titleEl) titleEl.innerText = dars.title;
   if (infoEl) infoEl.innerText = dars.info;
   if (counterEl) counterEl.innerText = `Page ${index + 1} / ${yasarnahPages.length}`;
+  if (progressEl) progressEl.innerText = "Tap any letter to hear it";
   
   if (box) {
     box.innerHTML = ""; 
@@ -526,17 +760,110 @@ function loadDars(index) {
 
 function startLetter(i) {
   stopAllAudio();
-  const dars = yasarnahPages[currentDarsIndex];
-  if (!dars || !dars.letters[i]) return;
+  currentLetterIndex = i;
+  letterRepeat = 0;
+  isPlayingLetterSequence = false;
+  playCurrentLetter();
+}
 
-  const letter = dars.letters[i];
+function playCurrentLetter() {
+  const dars = yasarnahPages[currentDarsIndex];
+  const progressEl = document.getElementById("letterProgress");
+
+  if (!dars || currentLetterIndex === null || currentLetterIndex >= dars.letters.length) {
+    stopAllAudio();
+    if (progressEl) progressEl.innerText = "Dars complete! Alhamdulillah";
+    return;
+  }
+
+  const letter = dars.letters[currentLetterIndex];
   
   document.querySelectorAll(".lesson").forEach((el, index) => {
-    el.classList.toggle("active", index === i);
+    el.classList.toggle("active", index === currentLetterIndex);
   });
+  const activeEl = document.getElementById(`letter-${currentLetterIndex}`);
+  if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
 
+  if (progressEl) {
+    progressEl.innerText = `Playing: ${letter.name} (${letterRepeat + 1}/${letterRepeatCount})`;
+  }
+
+  if (letterAudio) letterAudio.pause();
   letterAudio = new Audio(letter.file);
+
+  letterAudio.onended = () => {
+    letterRepeat++;
+    if (letterRepeat < letterRepeatCount) {
+      setTimeout(playCurrentLetter, 400);
+    } else if (isPlayingLetterSequence) {
+      currentLetterIndex++;
+      letterRepeat = 0;
+      setTimeout(playCurrentLetter, 600);
+    } else {
+      setTimeout(() => {
+        const el = document.getElementById(`letter-${currentLetterIndex}`);
+        if (el) el.classList.remove("active");
+      }, 500);
+    }
+  };
+
   letterAudio.play().catch(e => {
-    console.error("Letter audio failed:", e);
+    console.error("Letter audio failed, using speech fallback:", e);
+    useLetterSpeechFallback(letter.a);
   });
+}
+
+function useLetterSpeechFallback(text) {
+  if (!("speechSynthesis" in window)) return;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ar-SA";
+  utter.rate = 0.8;
+  utter.onend = () => {
+    letterRepeat++;
+    if (letterRepeat < letterRepeatCount) {
+      setTimeout(playCurrentLetter, 400);
+    } else if (isPlayingLetterSequence) {
+      currentLetterIndex++;
+      letterRepeat = 0;
+      setTimeout(playCurrentLetter, 600);
+    } else {
+      const el = document.getElementById(`letter-${currentLetterIndex}`);
+      if (el) el.classList.remove("active");
+    }
+  };
+  speechSynthesis.speak(utter);
+}
+
+function changeDars(step) {
+  const newIndex = currentDarsIndex + step;
+  if (newIndex >= 0 && newIndex < yasarnahPages.length) {
+    loadDars(newIndex);
+  }
+}
+
+function toggleLetterSequence() {
+  const btn = document.getElementById("letterPlayBtn");
+  if (isPlayingLetterSequence) {
+    stopAllAudio();
+  } else {
+    stopAllAudio();
+    currentLetterIndex = 0;
+    letterRepeat = 0;
+    isPlayingLetterSequence = true;
+    if (btn) {
+      btn.innerText = "⏸ Stop All";
+      btn.style.background = "#f44336";
+    }
+    playCurrentLetter();
+  }
+}
+
+function stopLetterLesson() {
+  stopAllAudio();
+}
+
+function setRepeat(num) {
+  letterRepeatCount = num;
+  const progressEl = document.getElementById("letterProgress");
+  if (progressEl) progressEl.innerText = `Repeat set to ${num}x`;
 }
