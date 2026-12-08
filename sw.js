@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chair-islamic-v4';
+const CACHE_NAME = 'chair-islamic-v5';
 const URLS_TO_CACHE = [
   '/chair-islamic/',
   '/chair-islamic/index.html',
@@ -6,6 +6,8 @@ const URLS_TO_CACHE = [
   '/chair-islamic/quran.html',
   '/chair-islamic/prayer.html',
   '/chair-islamic/videos.html',
+  '/chair-islamic/yasarnah.html',
+  '/chair-islamic/script.js',
   '/chair-islamic/styles.css',
   '/chair-islamic/hadiths.json',
   '/chair-islamic/manifest.json',
