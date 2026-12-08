@@ -7,6 +7,13 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0A0A0A">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Ensure 6 tabs fit cleanly in the bottom navigation bar */
+        .bottom-nav a {
+            font-size: 11px;
+            padding: 6px 2px;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -37,19 +44,19 @@
         </div>
     </div>
 
-    <!-- Adhan Audio Source (Path-resilient fallback sources) -->
+    <!-- Adhan Audio Source -->
     <audio id="adhanAudio" preload="auto">
-        <source src="/blog/adthan.mp3" type="audio/mpeg">
         <source src="blog/adthan.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
-        <a href="index.html"><span>🏠</span>Home</a>
-        <a href="quran.html"><span>📖</span>Quran</a>
-        <a href="hadith.html"><span>📜</span>Hadith</a>
-        <a href="prayer.html" class="active"><span>🕌</span>Prayer</a>
-        <a href="videos.html"><span>🎥</span>Videos</a>
+        <a href="index.html"><span>🏠</span><br>Home</a>
+        <a href="quran.html"><span>📖</span><br>Quran</a>
+        <a href="hadith.html"><span>📜</span><br>Hadith</a>
+        <a href="prayer.html" class="active"><span>🕌</span><br>Prayer</a>
+        <a href="videos.html"><span>🎥</span><br>Videos</a>
+        <a href="yasarnah.html"><span>📘</span><br>Yasarnah</a>
     </div>
 
     <!-- Main JavaScript Logic -->
