@@ -13,34 +13,265 @@
             font-size: 11px;
             padding: 6px 2px;
         }
+
+        /* ==========================================
+           FANCY & ALIVE PRAYER SECTION STYLING
+           ========================================== */
+        body {
+            background: radial-gradient(circle at top center, #1d190d 0%, #0a0a0a 65%);
+            min-height: 100vh;
+            padding-bottom: 95px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        /* Prominent Minimized Logo Header */
+        .prayer-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            animation: fadeDown 0.6s ease-out;
+        }
+
+        .logo-header {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-header:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.75);
+        }
+
+        .prayer-header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #FFD700, #FFF3B0, #FFD700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 4s linear infinite;
+        }
+
+        /* Location & Date Pill */
+        .meta-card {
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        #location {
+            margin: 0 0 4px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #FFD700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #d4d4d4;
+        }
+
+        /* Live Countdown Banner */
+        #countdown {
+            margin: 18px 0;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.04));
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(255, 215, 0, 0.1);
+            animation: softPulse 2.8s ease-in-out infinite;
+        }
+
+        /* Prayer Schedule Card List */
+        .prayer-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .prayer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 18px;
+            border-radius: 14px;
+            background: rgba(26, 26, 26, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: #f1f1f1;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            animation: fadeUp 0.5s ease-out both;
+        }
+
+        .prayer:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .prayer span:last-child {
+            font-family: 'Courier New', monospace;
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        /* Active / Upcoming Next Prayer Highlight */
+        .prayer.next {
+            background: linear-gradient(135deg, #2b230c 0%, #1a170e 100%);
+            border: 1.5px solid #FFD700;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.28);
+            transform: scale(1.02);
+        }
+
+        .prayer.next span:first-child {
+            color: #FFD700;
+        }
+
+        .prayer.next span:first-child::after {
+            content: " • NEXT";
+            font-size: 10px;
+            letter-spacing: 1px;
+            background: #FFD700;
+            color: #0a0a0a;
+            padding: 2px 6px;
+            border-radius: 6px;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-weight: 800;
+        }
+
+        .prayer.next span:last-child {
+            background: #FFD700;
+            color: #0a0a0a;
+        }
+
+        /* Fancy Adhan Buttons */
+        .btn-group {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-adhan {
+            width: 100%;
+            max-width: 280px;
+            padding: 13px 20px;
+            border-radius: 50px;
+            border: 1.5px solid #FFD700;
+            background: linear-gradient(135deg, #FFD700, #e6b800);
+            color: #0a0a0a;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(255, 215, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-adhan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-adhan:active {
+            transform: scale(0.97);
+        }
+
+        .btn-stop {
+            width: 100%;
+            max-width: 280px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #b30000, #7a0000);
+            border: 1.5px solid #ff4d4d;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.35);
+            animation: softPulse 1.5s infinite;
+        }
+
+        /* Keyframe Animations */
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 14px rgba(255, 215, 0, 0.18); }
+            50% { box-shadow: 0 0 24px rgba(255, 215, 0, 0.42); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Header Section -->
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+        <!-- Header Section with Prominent Minimized Logo -->
+        <div class="prayer-header">
             <img src="logo.png" class="logo-header" alt="Chair Islamic TV Logo">
-            <h1 style="margin:0;">Prayer Times</h1>
+            <h1>Prayer Times</h1>
         </div>
         
         <!-- Location & Hijri / Gregorian Date -->
-        <p id="location" class="page-header">Kampala, Uganda</p>
-        <div class="date" id="date">Loading date...</div>
+        <div class="meta-card">
+            <p id="location">📍 Kampala, Uganda</p>
+            <div class="date" id="date">Loading date...</div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div id="countdown">
+            Next prayer in: --:--:--
+        </div>
 
         <!-- Prayer Times List Container -->
         <div id="prayerBox" class="prayer-box">
             Loading schedule...
         </div>
 
-        <!-- Countdown Timer -->
-        <div id="countdown">
-            Next prayer in: --:--:--
-        </div>
-
         <!-- Test & Stop Audio Buttons -->
-        <div class="btn-group" style="margin-top: 20px; text-align: center;">
-            <button class="btn-outline" onclick="testAdhan()">🔊 Test Adhan Sound</button>
-            <button class="btn-outline" id="stopAdhanBtn" onclick="stopAdhan()" style="display:none; background:#8b0000; border-color:#ff4d4d; color:white; margin-top:10px;">⏹ Stop Adhan</button>
+        <div class="btn-group">
+            <button class="btn-adhan" onclick="testAdhan()">🔊 Test Adhan Sound</button>
+            <button class="btn-stop" id="stopAdhanBtn" onclick="stopAdhan()" style="display:none;">⏹ Stop Adhan</button>
         </div>
     </div>
 
