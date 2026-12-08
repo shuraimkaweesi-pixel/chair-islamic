@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chair-islamic-v8';
+const CACHE_NAME = 'chair-islamic-v9';
 const URLS_TO_CACHE = [
   '/chair-islamic/',
   '/chair-islamic/index.html',
@@ -37,13 +37,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = event.request.url;
 
-  // Keep Quran audio streaming OTA (never cache audio files)
+  // Keep Qur'an audio streaming OTA (never cache audio files)
   if (url.includes('everyayah.com') || url.endsWith('.mp3')) {
     event.respondWith(fetch(event.request));
     return;
   }
 
-  // Runtime cache for any individual Quran API calls
+  // Runtime cache for any individual Qur'an API calls
   if (url.includes('api.alquran.cloud')) {
     event.respondWith(
       caches.match(event.request).then(cached => {
