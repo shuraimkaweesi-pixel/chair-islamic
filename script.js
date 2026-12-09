@@ -200,11 +200,23 @@ function loadYoutubeVideos() {
 
   const vids = ["ZGwG7UBlFCc", "zGIBIOMA0PQ"];
   box.innerHTML = vids.map(id => `
-    <iframe width="100%" height="315"
-      src="https://www.youtube.com/embed/${id}"
-      title="YouTube video"
-      frameborder="0"
-      allowfullscreen></iframe><br><br>
+    <div class="video-card" style="margin-bottom: 18px;">
+      <iframe
+        width="100%"
+        height="220"
+        src="https://www.youtube.com/embed/${id}?rel=0"
+        title="Chair Islamic TV YouTube video"
+        frameborder="0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        style="border-radius: 12px; background: #141414;"></iframe>
+      <div style="margin-top: 8px; text-align: center;">
+        <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display: inline-block; text-decoration: none;">
+          ▶ Watch on YouTube
+        </a>
+      </div>
+    </div>
   `).join("");
 }
 
