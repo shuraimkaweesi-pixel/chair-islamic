@@ -1,7 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic-t.v/</loc>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/</loc>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/index.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/quran.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/hadith.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/prayer.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/videos.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shuraimkaweesi-pixel.github.io/chair-islamic/yasarnah.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
