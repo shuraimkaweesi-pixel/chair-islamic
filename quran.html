@@ -1,30 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qur'an - Chair Islamic TV</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0A0A0A">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qur'an - Chair Islamic TV</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bottom-nav a {
+      font-size: 11px;
+      padding: 6px 2px;
+    }
+    .quran-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      text-align: center;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #fff3b0;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
   <h1>📖 Al-Qur'an Al-Kareem</h1>
-  <p class="page-header">114 Surahs with Audio & Translation</p>
+  <p class="page-header">114 Surahs with Audio &amp; Translation</p>
 
   <div class="card">
-    <div class="card-title">Select Surah & Reciter</div>
-    
-    <label>Search Surah</label>
+    <div class="card-title">Select Surah &amp; Reciter</div>
+
+    <label for="surahSearch">Search Surah</label>
     <input id="surahSearch" placeholder="Type surah name or number...">
-    
-    <label style="margin-top:15px;">Choose Surah</label>
+
+    <label for="surahSelect" style="margin-top:15px;">Choose Surah</label>
     <select id="surahSelect"></select>
 
-    <label style="margin-top:15px;">Reciter</label>
+    <label for="reciterSelect" style="margin-top:15px;">Reciter</label>
     <select id="reciterSelect">
       <option value="Alafasy_128kbps">Mishary Alafasy</option>
       <option value="Abdul_Basit_Murattal_128kbps">Abdul Basit</option>
@@ -32,14 +48,14 @@
     </select>
 
     <button class="btn-gold" onclick="loadSurah()" style="margin-top:20px;">📖 Load Surah</button>
+    <div id="quranStatus" class="quran-status" style="display:none;"></div>
   </div>
 
   <div id="quranText"></div>
-
 </div>
 
 <!-- Floating Download Button -->
-<button class="btn-gold" id="downloadBtn" onclick="downloadSurah()" style="position:fixed; bottom:90px; right:20px; width:60px; height:60px; border-radius:50%; font-size:24px; padding:0;">
+<button class="btn-gold" id="downloadBtn" onclick="downloadSurah()" title="Download Surah MP3" style="position:fixed; bottom:90px; right:20px; width:60px; height:60px; border-radius:50%; font-size:24px; padding:0; z-index:900;">
   ⬇️
 </button>
 
@@ -49,139 +65,228 @@
   <a href="hadith.html">📜<br>Hadith</a>
   <a href="prayer.html">🕌<br>Prayer</a>
   <a href="videos.html">🎥<br>Videos</a>
+  <a href="yasarnah.html">📘<br>Yasarnah</a>
 </div>
 
 <script>
 // =====================
 // SURAH LIST
 // =====================
-const surahNames = ["Al-Fatiha","Al-Baqarah","Aal-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu’minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu’ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddathir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+const surahNames = [
+  "Al-Fatiha","Al-Baqarah","Aal-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus",
+  "Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha",
+  "Al-Anbiya","Al-Hajj","Al-Mu’minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum",
+  "Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
+  "Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+  "Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah",
+  "As-Saff","Al-Jumu’ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
+  "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddathir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa",
+  "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad",
+  "Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat",
+  "Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr",
+  "Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+];
 
 const select = document.getElementById("surahSelect");
 const searchInput = document.getElementById("surahSearch");
+const statusBox = document.getElementById("quranStatus");
 
-surahNames.forEach((n,i)=>{
-  let o=document.createElement("option");
-  o.value=i+1;
-  o.textContent=(i+1)+" - "+n;
+surahNames.forEach((n, i) => {
+  const o = document.createElement("option");
+  o.value = i + 1;
+  o.textContent = (i + 1) + " - " + n;
   select.appendChild(o);
 });
 
 // Search filter
-searchInput.addEventListener('input', (e) => {
-  const term = e.target.value.toLowerCase();
+searchInput.addEventListener("input", (e) => {
+  const term = e.target.value.toLowerCase().trim();
   Array.from(select.options).forEach(opt => {
     const match = opt.textContent.toLowerCase().includes(term);
-    opt.style.display = match ? 'block' : 'none';
+    opt.style.display = match ? "block" : "none";
   });
 });
 
-// =====================
-// LOAD SURAH
-// =====================
-async function loadSurah(){
-  const num = select.value;
-  if (!num) {
-    alert('Please select a Surah');
-    return;
-  }
+function showQuranStatus(msg) {
+  if (!statusBox) return;
+  statusBox.textContent = msg;
+  statusBox.style.display = msg ? "block" : "none";
+}
 
-  document.getElementById("quranText").innerHTML = '<div class="card"><p class="text-body" style="text-align:center;">Loading...</p></div>';
-
-  const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`);
-  const data = await res.json();
-
-  const ar = data.data[0].ayahs;
-  const en = data.data[1].ayahs;
-  const surahName = data.data[0].englishName;
-
+function renderSurahAyahs(num, surahName, arAyahs, enAyahs) {
   let html = `<div class="card"><div class="card-title">${num}. ${surahName}</div>`;
-
-  for(let i=0;i<ar.length;i++){
-    html+=`
-    <div class="ayah card" onclick="playAyah(${num},${i+1},this)" style="cursor:pointer; margin:15px 0;">
-      <div class="badge" style="margin-bottom:10px;">Ayah ${i+1}</div>
-      <p class="arabic">${ar[i].text}</p>
-      <div class="divider"></div>
-      <p class="text-body">${en[i].text}</p>
-    </div>`;
+  for (let i = 0; i < arAyahs.length; i++) {
+    html += `
+      <div class="ayah card" onclick="playAyah(${num},${i + 1},this)" style="cursor:pointer; margin:15px 0;">
+        <div class="badge" style="margin-bottom:10px;">Ayah ${i + 1}</div>
+        <p class="arabic">${arAyahs[i].text}</p>
+        <div class="divider"></div>
+        <p class="text-body">${enAyahs[i].text}</p>
+      </div>`;
   }
-
-  html += '</div>';
+  html += "</div>";
   document.getElementById("quranText").innerHTML = html;
 }
 
 // =====================
-// AUDIO SYSTEM
+// LOAD SURAH (ONLINE + OFFLINE CACHE)
 // =====================
-let currentAudio=null;
-let currentAyah=null;
-let ayahList=[];
+async function loadSurah() {
+  const num = parseInt(select.value, 10);
+  if (!num) {
+    alert("Please select a Surah");
+    return;
+  }
 
-function playAyah(surah,ayah,el){
-  // toggle
-  if(currentAudio && currentAyah===ayah){
-    if(!currentAudio.paused){
+  document.getElementById("quranText").innerHTML =
+    '<div class="card"><p class="text-body" style="text-align:center;">Loading...</p></div>';
+  showQuranStatus("");
+
+  try {
+    const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`);
+    if (!res.ok) throw new Error("Network response failed");
+    const data = await res.json();
+    const ar = data.data[0].ayahs;
+    const en = data.data[1].ayahs;
+    const surahName = data.data[0].englishName;
+
+    renderSurahAyahs(num, surahName, ar, en);
+    showQuranStatus("Loaded live Surah text & translation. Tap any Ayah to stream audio.");
+  } catch (err) {
+    console.warn("Falling back to local cached Qur'an:", err);
+    try {
+      const offlineAr = JSON.parse(localStorage.getItem("offlineQuranAr") || "null");
+      const offlineEn = JSON.parse(localStorage.getItem("offlineQuranEn") || "null");
+      if (offlineAr && offlineEn && offlineAr[num - 1] && offlineEn[num - 1]) {
+        const ar = offlineAr[num - 1].ayahs;
+        const en = offlineEn[num - 1].ayahs;
+        const surahName = offlineAr[num - 1].englishName || surahNames[num - 1];
+        renderSurahAyahs(num, surahName, ar, en);
+        showQuranStatus("Offline mode: showing saved Qur'an text. Audio requires an internet connection.");
+        return;
+      }
+    } catch (storageErr) {
+      console.error("Local cache read error:", storageErr);
+    }
+
+    document.getElementById("quranText").innerHTML =
+      '<div class="card"><p class="text-body" style="color:#ff6b6b; text-align:center;">Could not load this Surah right now. Connect to the internet and try again.</p></div>';
+    showQuranStatus("Connection unavailable for loading Surah.");
+  }
+}
+
+// =====================
+// AUDIO SYSTEM (OTA STREAMING)
+// =====================
+let currentAudio = null;
+let currentAyah = null;
+let ayahList = [];
+
+function playAyah(surah, ayah, el) {
+  if (!navigator.onLine) {
+    showQuranStatus("You are offline. Qur'an recitation audio streams online when connected.");
+    return;
+  }
+
+  // Toggle play/pause on the same Ayah
+  if (currentAudio && currentAyah === ayah) {
+    if (!currentAudio.paused) {
       currentAudio.pause();
-      el.style.borderColor = 'var(--gold-border)';
+      el.classList.remove("playing");
+      el.style.borderColor = "var(--gold-border)";
       return;
-    }else{
+    } else {
       currentAudio.play();
-      el.style.borderColor = 'var(--gold)';
+      el.classList.add("playing");
+      el.style.borderColor = "var(--gold)";
       return;
     }
   }
 
-  // stop old
-  if(currentAudio) currentAudio.pause();
+  // Stop previous Ayah audio
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
 
-  // highlight
-  document.querySelectorAll(".ayah").forEach(a=>{
-    a.style.borderColor = 'var(--gold-border)';
-    a.style.background = 'var(--bg-card)';
+  // Highlight selected Ayah
+  document.querySelectorAll(".ayah").forEach(a => {
+    a.classList.remove("playing");
+    a.style.borderColor = "var(--gold-border)";
+    a.style.background = "";
   });
-  el.style.borderColor = 'var(--gold)';
-  el.style.background = 'rgba(255,215,0,0.08)';
-  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("playing");
+  el.style.borderColor = "var(--gold)";
+  el.style.background = "rgba(255,215,0,0.08)";
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
 
-  // save
-  currentAyah=ayah;
-  ayahList=document.querySelectorAll(".ayah");
+  currentAyah = ayah;
+  ayahList = Array.from(document.querySelectorAll(".ayah"));
 
-  // reciter
-  const reciter=document.getElementById("reciterSelect").value;
-  const s=String(surah).padStart(3,"0");
-  const a=String(ayah).padStart(3,"0");
-  const url=`https://everyayah.com/data/${reciter}/${s}${a}.mp3`;
+  const reciter = document.getElementById("reciterSelect").value;
+  const s = String(surah).padStart(3, "0");
+  const a = String(ayah).padStart(3, "0");
+  const url = `https://everyayah.com/data/${reciter}/${s}${a}.mp3`;
 
-  currentAudio=new Audio(url);
-  currentAudio.play();
+  currentAudio = new Audio(url);
+  currentAudio.onerror = () => {
+    el.classList.remove("playing");
+    showQuranStatus("Audio stream unavailable right now. Please try another Ayah or check your connection.");
+  };
 
-  // auto next
-  currentAudio.onended=()=>{
-    let next=ayah+1;
-    if(ayahList[next-1]){
-      playAyah(surah,next,ayahList[next-1]);
+  currentAudio.play().catch(() => {
+    el.classList.remove("playing");
+    showQuranStatus("Tap again or check your connection to play Ayah audio.");
+  });
+
+  // Auto-advance to next Ayah
+  currentAudio.onended = () => {
+    el.classList.remove("playing");
+    const nextEl = ayahList[ayah];
+    if (nextEl) {
+      playAyah(surah, ayah + 1, nextEl);
     }
   };
 }
 
 // =====================
-// DOWNLOAD
+// DOWNLOAD SURAH MP3
 // =====================
-function downloadSurah(){
-  const num = select.value;
+const reciterMp3Folders = {
+  "Alafasy_128kbps": "afs",
+  "Abdul_Basit_Murattal_128kbps": "basit",
+  "Ghamdi_40kbps": "gmd"
+};
+
+function downloadSurah() {
+  const num = parseInt(select.value, 10);
   if (!num) {
-    alert('Load a Surah first');
+    alert("Please select a Surah first");
     return;
   }
-  const code = String(num).padStart(3,"0");
-  const url = `https://server8.mp3quran.net/afs/${code}.mp3`;
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=`surah-${num}.mp3`;
-  a.click();
+  if (!navigator.onLine) {
+    showQuranStatus("You are offline. Connect to the internet to download the Surah MP3.");
+    return;
+  }
+
+  const reciter = document.getElementById("reciterSelect").value;
+  const folder = reciterMp3Folders[reciter] || "afs";
+  const code = String(num).padStart(3, "0");
+  const url = `https://server8.mp3quran.net/${folder}/${code}.mp3`;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `surah-${code}-${folder}.mp3`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showQuranStatus(`Starting download for Surah ${num} (${surahNames[num - 1]})...`);
 }
+
+// Load Surah 1 by default on open
+window.addEventListener("DOMContentLoaded", () => {
+  loadSurah();
+});
 </script>
 
 </body>
