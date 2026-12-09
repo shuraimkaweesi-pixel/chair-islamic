@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chair-islamic-v12';
+const CACHE_NAME = 'chair-islamic-v13';
 const URLS_TO_CACHE = [
   '/chair-islamic/',
   '/chair-islamic/index.html',
