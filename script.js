@@ -2,15 +2,17 @@
 // CHAIR ISLAMIC TV MAIN SCRIPT
 // ===============================
 
-// Global Audio References
+// Global Audio & Timer References
 let currentAudio = null;
 let letterAudio = null;
 let adhanAudio = null;
 let audioUnlocked = false;
+let letterStepTimer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   adhanAudio = document.getElementById("adhanAudio");
-  
+
+  initLanguage();
   initPWA();
   loadYoutubeVideos();
   loadHadith();
@@ -21,7 +23,63 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ===============================
-// AUDIO UNLOCK & TEST SYSTEM
+// LANGUAGE TOGGLE (EN / LUGANDA)
+// ===============================
+let currentLang = localStorage.getItem("chairIslamicLang") || "en";
+
+function applyLanguage(lang) {
+  currentLang = lang === "lug" ? "lug" : "en";
+  localStorage.setItem("chairIslamicLang", currentLang);
+
+  document.querySelectorAll("[data-en][data-lug]").forEach(el => {
+    const val = el.getAttribute(currentLang === "lug" ? "data-lug" : "data-en");
+    if (val !== null) {
+      el.innerHTML = val;
+    }
+  });
+
+  const btn = document.getElementById("langToggleBtn");
+  if (btn) {
+    btn.textContent = currentLang === "lug"
+      ? "🇬🇧 Switch to English"
+      : "🇺🇬 Kyusa mu Luganda";
+  }
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang === "en" ? "lug" : "en");
+}
+
+function initLanguage() {
+  applyLanguage(currentLang);
+}
+
+// ===============================
+// SHARE APP HELPER
+// ===============================
+function shareApp() {
+  const shareUrl = window.location.origin + "/chair-islamic/";
+  const shareData = {
+    title: "Chair Islamic TV",
+    text: "Read Qur'an, view Hadith, check Prayer Times, and watch Islamic Videos on Chair Islamic TV.",
+    url: shareUrl
+  };
+
+  if (navigator.share) {
+    navigator.share(shareData).catch(err => console.log("Share cancelled:", err));
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      alert("✅ Link copied! Share it with family and friends.");
+    }).catch(() => {
+      alert("Share this link: " + shareUrl);
+    });
+  } else {
+    alert("Share this link: " + shareUrl);
+  }
+}
+
+// ===============================
+// AUDIO UNLOCK & ADHAN SYSTEM
 // ===============================
 function initAudioUnlock() {
   const unlock = () => {
@@ -33,7 +91,6 @@ function initAudioUnlock() {
         adhanAudio.pause();
         adhanAudio.currentTime = 0;
         audioUnlocked = true;
-        console.log("Audio System Unlocked");
       }).catch(() => {
         // Silent catch for background policy checks
       });
@@ -45,27 +102,20 @@ function initAudioUnlock() {
 }
 
 function testAdhan() {
-  if (!adhanAudio) {
-    adhanAudio = document.getElementById("adhanAudio");
-  }
-
+  if (!adhanAudio) adhanAudio = document.getElementById("adhanAudio");
   if (!adhanAudio) {
     alert("Audio element missing from page.");
     return;
   }
 
-  // Set volume and reset track position
   adhanAudio.volume = 1.0;
   adhanAudio.currentTime = 0;
 
-  // Direct play call on button tap (no pre-tap alerts)
   const playPromise = adhanAudio.play();
-
   if (playPromise !== undefined) {
     playPromise
       .then(() => {
         audioUnlocked = true;
-        console.log("Adhan playing successfully!");
         const stopBtn = document.getElementById("stopAdhanBtn");
         if (stopBtn) stopBtn.style.display = "inline-block";
       })
@@ -78,19 +128,16 @@ function testAdhan() {
 
 function triggerAdhan(prayer) {
   stopAllAudio();
-
   if (!adhanAudio) adhanAudio = document.getElementById("adhanAudio");
 
   if (adhanAudio) {
     adhanAudio.currentTime = 0;
-    adhanAudio.volume = 1.0; 
-    
+    adhanAudio.volume = 1.0;
+
     adhanAudio.play().then(() => {
-      console.log(`Playing Adhan for ${prayer}`);
       const stopBtn = document.getElementById("stopAdhanBtn");
       if (stopBtn) stopBtn.style.display = "inline-block";
-    }).catch(e => {
-      console.log("Adhan blocked:", e);
+    }).catch(() => {
       alert("🕌 It is time for " + prayer + "!");
     });
   }
@@ -128,7 +175,9 @@ function initPWA() {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    const container = document.getElementById("installContainer");
     const btn = document.getElementById("installBtn");
+    if (container) container.style.display = "block";
     if (btn) {
       btn.style.display = "block";
       btn.onclick = async () => {
@@ -136,6 +185,7 @@ function initPWA() {
         await deferredPrompt.userChoice;
         deferredPrompt = null;
         btn.style.display = "none";
+        if (container) container.style.display = "none";
       };
     }
   });
@@ -151,10 +201,10 @@ function loadYoutubeVideos() {
   const vids = ["ZGwG7UBlFCc", "zGIBIOMA0PQ"];
   box.innerHTML = vids.map(id => `
     <iframe width="100%" height="315"
-    src="https://www.youtube.com/embed/${id}"
-    title="YouTube video"
-    frameborder="0"
-    allowfullscreen></iframe><br><br>
+      src="https://www.youtube.com/embed/${id}"
+      title="YouTube video"
+      frameborder="0"
+      allowfullscreen></iframe><br><br>
   `).join("");
 }
 
@@ -163,15 +213,21 @@ function loadYoutubeVideos() {
 // ===============================
 let hasCopied = false;
 
-function copyMerchant() {
-  navigator.clipboard.writeText("7037856").then(() => {
+function copyMerchant(code = "7037856") {
+  const merchantCode = String(code || "7037856");
+  navigator.clipboard.writeText(merchantCode).then(() => {
     hasCopied = true;
-    alert("✅ Merchant number copied. You can now donate.");
+    alert(`✅ Merchant number (${merchantCode}) copied. You can now donate.`);
     const btn = document.getElementById("donateBtn");
     if (btn) btn.style.display = "block";
   }).catch(() => {
-    alert("Copy failed. Please copy manually: 7037856");
+    hasCopied = true;
+    alert("Copy manually if needed: " + merchantCode);
   });
+}
+
+function triggerMobileMoney() {
+  donate();
 }
 
 function donate() {
@@ -180,14 +236,16 @@ function donate() {
     return;
   }
 
-  const amount = document.getElementById("amount").value;
+  const amountInput = document.getElementById("donateAmount") || document.getElementById("amount");
+  const amount = amountInput ? parseInt(amountInput.value, 10) : 0;
+
   if (!amount || amount < 1000) {
     alert("Enter valid amount (minimum 1000 UGX)");
     return;
   }
 
   const ussd = `*185*9*7037856*${amount}#`;
-  const a = document.createElement('a');
+  const a = document.createElement("a");
   a.href = "tel:" + encodeURIComponent(ussd);
   a.click();
 }
@@ -202,18 +260,16 @@ async function loadHadith() {
   try {
     const res = await fetch("hadiths.json");
     if (!res.ok) throw new Error("HTTP " + res.status);
-    
+
     const data = await res.json();
     const list = Array.isArray(data) ? data : data.hadiths;
-    
     if (!list || list.length === 0) throw new Error("No data found");
 
     const h = list[Math.floor(Math.random() * list.length)];
-    
     box.innerHTML = `
-      <div class="arabic" dir="rtl">${h.arabic || h.arab || ''}</div>
-      <div class="translation">${h.english || h.en || ''}</div>
-      <div class="reference" style="font-size: 0.8em; opacity: 0.7;">${h.reference || ''}</div>
+      <div class="arabic" dir="rtl">${h.arabic || h.arab || ""}</div>
+      <div class="translation">${h.english || h.en || ""}</div>
+      <div class="reference" style="font-size: 0.8em; opacity: 0.7;">${h.reference || ""}</div>
     `;
   } catch (err) {
     console.error("Hadith error:", err);
@@ -227,11 +283,48 @@ async function loadHadith() {
 let offlineQuranAr = null;
 let offlineQuranEn = null;
 
+function loadCachedQuranFromStorage() {
+  try {
+    if (!offlineQuranAr) {
+      const savedAr = localStorage.getItem("offlineQuranAr");
+      if (savedAr) offlineQuranAr = JSON.parse(savedAr);
+    }
+    if (!offlineQuranEn) {
+      const savedEn = localStorage.getItem("offlineQuranEn");
+      if (savedEn) offlineQuranEn = JSON.parse(savedEn);
+    }
+  } catch (err) {
+    console.warn("Storage read skipped:", err);
+  }
+}
+
+function saveQuranToStorage(arSurahs, enSurahs) {
+  try {
+    localStorage.setItem("offlineQuranAr", JSON.stringify(arSurahs));
+    localStorage.setItem("offlineQuranEn", JSON.stringify(enSurahs));
+  } catch (err) {
+    console.warn("Storage quota or write issue:", err);
+  }
+}
+
 function initSurahList() {
   const select = document.getElementById("surahSelect");
-  if (!select) return;
+  if (!select || select.options.length > 0) return;
 
-  const names = ["Al-Fatiha", "Al-Baqarah", "Aal-Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbiya", "Al-Hajj", "Al-Mu’minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadila", "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumu’ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddathir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba", "An-Nazi'at", "Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-Adiyat", "Al-Qari'ah", "At-Takathur", "Al-Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"];
+  const names = [
+    "Al-Fatiha", "Al-Baqarah", "Aal-Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus",
+    "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha",
+    "Al-Anbiya", "Al-Hajj", "Al-Mu’minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-Ankabut", "Ar-Rum",
+    "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir",
+    "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf",
+    "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadila", "Al-Hashr", "Al-Mumtahanah",
+    "As-Saff", "Al-Jumu’ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij",
+    "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddathir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba", "An-Nazi'at", "Abasa",
+    "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad",
+    "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-Adiyat",
+    "Al-Qari'ah", "At-Takathur", "Al-Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr",
+    "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"
+  ];
 
   names.forEach((n, i) => {
     const opt = document.createElement("option");
@@ -244,15 +337,18 @@ function initSurahList() {
 async function loadSurah() {
   const select = document.getElementById("surahSelect");
   if (!select) return;
-  const num = parseInt(select.value);
-  if (!num) { alert("Select a Surah"); return; }
+  const num = parseInt(select.value, 10);
+  if (!num) {
+    alert("Select a Surah");
+    return;
+  }
 
   const quranText = document.getElementById("quranText");
   if (quranText) quranText.innerHTML = "Loading...";
   stopAllAudio();
+  loadCachedQuranFromStorage();
 
   try {
-    // Load and keep the full cached editions in memory for instant offline access
     if (!offlineQuranAr || !offlineQuranEn) {
       const [resAr, resEn] = await Promise.all([
         fetch("https://api.alquran.cloud/v1/quran/quran-uthmani"),
@@ -263,6 +359,7 @@ async function loadSurah() {
       const dataEn = await resEn.json();
       offlineQuranAr = dataAr.data.surahs;
       offlineQuranEn = dataEn.data.surahs;
+      saveQuranToStorage(offlineQuranAr, offlineQuranEn);
     }
 
     const ar = offlineQuranAr[num - 1].ayahs;
@@ -271,14 +368,13 @@ async function loadSurah() {
 
     for (let i = 0; i < ar.length; i++) {
       html += `
-      <div class="ayah" onclick="playAyah(${num},${i + 1},this)">
-        <div class="arabic">${ar[i].text} ﴿${i+1}﴾</div>
-        <div class="translation">${i + 1}. ${en[i].text}</div>
-      </div>`;
+        <div class="ayah" onclick="playAyah(${num},${i + 1},this)">
+          <div class="arabic">${ar[i].text} ﴿${i + 1}﴾</div>
+          <div class="translation">${i + 1}. ${en[i].text}</div>
+        </div>`;
     }
     if (quranText) quranText.innerHTML = html;
   } catch (err) {
-    // Fallback to single-Surah endpoint if full cache isn't ready yet
     try {
       const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.sahih`);
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -290,15 +386,17 @@ async function loadSurah() {
 
       for (let i = 0; i < ar.length; i++) {
         html += `
-        <div class="ayah" onclick="playAyah(${num},${i + 1},this)">
-          <div class="arabic">${ar[i].text} ﴿${i+1}﴾</div>
-          <div class="translation">${i + 1}. ${en[i].text}</div>
-        </div>`;
+          <div class="ayah" onclick="playAyah(${num},${i + 1},this)">
+            <div class="arabic">${ar[i].text} ﴿${i + 1}﴾</div>
+            <div class="translation">${i + 1}. ${en[i].text}</div>
+          </div>`;
       }
       if (quranText) quranText.innerHTML = html;
     } catch (fallbackErr) {
       console.log("Surah error:", fallbackErr);
-      if (quranText) quranText.innerHTML = "Failed to load Surah offline. Connect once to finish caching.";
+      if (quranText) {
+        quranText.innerHTML = "Failed to load Surah offline. Connect once to finish caching.";
+      }
     }
   }
 }
@@ -312,10 +410,21 @@ let ayahElements = [];
 let isPlayingSequence = false;
 
 function stopAllAudio() {
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if (letterAudio) { letterAudio.pause(); letterAudio = null; }
+  if (letterStepTimer) {
+    clearTimeout(letterStepTimer);
+    letterStepTimer = null;
+  }
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (letterAudio) {
+    letterAudio.pause();
+    letterAudio = null;
+  }
   stopAdhan();
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+
   isPlayingSequence = false;
   isPlayingLetterSequence = false;
   currentLetterIndex = null;
@@ -337,11 +446,16 @@ function getAudioUrl(reciter, surah, ayah) {
 }
 
 function playAyah(surah, ayah, el) {
+  if (!navigator.onLine) {
+    alert("You are offline. Connect to the internet to stream Qur'an recitation audio.");
+    return;
+  }
+
   stopAllAudio();
 
   document.querySelectorAll(".ayah").forEach(a => a.classList.remove("playing"));
   el.classList.add("playing");
-  el.scrollIntoView({behavior:"smooth", block:"center"});
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
 
   currentSurah = surah;
   currentAyah = ayah;
@@ -357,7 +471,7 @@ function playAyah(surah, ayah, el) {
   currentAudio.onerror = () => {
     console.log(`Audio failed for ${reciter}`);
     el.classList.remove("playing");
-    if(isPlayingSequence) playNextAyah();
+    if (isPlayingSequence) playNextAyah();
   };
 
   currentAudio.play().catch(e => {
@@ -365,12 +479,12 @@ function playAyah(surah, ayah, el) {
   });
 
   currentAudio.onended = () => {
-    if(isPlayingSequence) playNextAyah();
+    if (isPlayingSequence) playNextAyah();
   };
 }
 
-function playNextAyah(){
-  if(!isPlayingSequence) return;
+function playNextAyah() {
+  if (!isPlayingSequence) return;
   const next = currentAyah + 1;
   if (ayahElements[next - 1]) {
     playAyah(currentSurah, next, ayahElements[next - 1]);
@@ -393,14 +507,14 @@ const cleanTime = (timeStr) => timeStr ? timeStr.trim().slice(0, 5) : "";
 
 async function startAdhanSystem() {
   const prayerBox = document.getElementById("prayerBox");
-  if (!prayerBox) return; // Only run full timing UI if on prayer page
+  if (!prayerBox) return;
 
   if (!adhanCheckInterval) {
     adhanCheckInterval = setInterval(checkAdhanTime, 20000);
   }
 
   try {
-    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=Kampala&country=Uganda&method=2`);
+    const res = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Kampala&country=Uganda&method=2");
     if (!res.ok) throw new Error("HTTP " + res.status);
     const result = await res.json();
     const data = result.data;
@@ -422,11 +536,11 @@ async function startAdhanSystem() {
 function getNextPrayer(timings) {
   const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   const now = new Date();
-  
+
   for (let p of prayers) {
     const [hh, mm] = timings[p].split(":");
     const pTime = new Date();
-    pTime.setHours(parseInt(hh), parseInt(mm), 0, 0);
+    pTime.setHours(parseInt(hh, 10), parseInt(mm, 10), 0, 0);
     if (pTime > now) return p;
   }
   return "Fajr";
@@ -446,10 +560,10 @@ function displayPrayerTimes(data) {
   prayers.forEach(p => {
     const isNext = (p === nextPrayerName);
     html += `
-    <div class="prayer ${isNext ? 'next' : ''}">
+      <div class="prayer ${isNext ? "next" : ""}">
         <span>${p}</span>
         <span>${prayerTimings[p]}</span>
-    </div>`;
+      </div>`;
   });
 
   const prayerBox = document.getElementById("prayerBox");
@@ -465,27 +579,27 @@ function startCountdown() {
     if (!Object.keys(prayerTimings).length || !nextPrayerName) return;
 
     const [hh, mm] = prayerTimings[nextPrayerName].split(":");
-    let now = new Date();
-    let pTime = new Date();
-    pTime.setHours(parseInt(hh), parseInt(mm), 0, 0);
+    const now = new Date();
+    const pTime = new Date();
+    pTime.setHours(parseInt(hh, 10), parseInt(mm, 10), 0, 0);
 
     if (nextPrayerName === "Fajr" && pTime < now) {
       pTime.setDate(pTime.getDate() + 1);
     }
 
-    let diff = pTime - now;
+    const diff = pTime - now;
     if (diff <= 0) {
       startAdhanSystem();
       return;
     }
 
-    let h = Math.floor(diff / 3600000);
-    let m = Math.floor((diff % 3600000) / 60000);
-    let s = Math.floor((diff % 60000) / 1000);
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
 
     const countdownEl = document.getElementById("countdown");
     if (countdownEl) {
-      countdownEl.innerHTML = `Next prayer (${nextPrayerName}) in: ${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      countdownEl.innerHTML = `Next prayer (${nextPrayerName}) in: ${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
     }
   }, 1000);
 }
@@ -495,7 +609,7 @@ function checkAdhanTime() {
 
   const now = new Date();
   const today = now.toDateString();
-  const currentTime = now.getHours().toString().padStart(2, "0") + ":" + 
+  const currentTime = now.getHours().toString().padStart(2, "0") + ":" +
                       now.getMinutes().toString().padStart(2, "0");
 
   if (lastAdhanDate !== today) {
@@ -765,7 +879,7 @@ function loadDars(index) {
   currentDarsIndex = index;
   const dars = yasarnahPages[index];
   if (!dars) return;
-  
+
   const titleEl = document.getElementById("darsTitle");
   const infoEl = document.getElementById("darsInfo");
   const counterEl = document.getElementById("darsCounter");
@@ -776,9 +890,9 @@ function loadDars(index) {
   if (infoEl) infoEl.innerText = dars.info;
   if (counterEl) counterEl.innerText = `Page ${index + 1} / ${yasarnahPages.length}`;
   if (progressEl) progressEl.innerText = "Tap any letter to hear it";
-  
+
   if (box) {
-    box.innerHTML = ""; 
+    box.innerHTML = "";
     dars.letters.forEach((l, i) => {
       box.innerHTML += `
         <div class="lesson" id="letter-${i}" onclick="startLetter(${i})">
@@ -798,6 +912,24 @@ function startLetter(i) {
   playCurrentLetter();
 }
 
+function advanceLetterStep() {
+  if (currentLetterIndex === null) return;
+  letterRepeat++;
+  if (letterRepeat < letterRepeatCount) {
+    letterStepTimer = setTimeout(playCurrentLetter, 400);
+  } else if (isPlayingLetterSequence) {
+    currentLetterIndex++;
+    letterRepeat = 0;
+    letterStepTimer = setTimeout(playCurrentLetter, 600);
+  } else {
+    const finishedIdx = currentLetterIndex;
+    letterStepTimer = setTimeout(() => {
+      const el = document.getElementById(`letter-${finishedIdx}`);
+      if (el) el.classList.remove("active");
+    }, 500);
+  }
+}
+
 function playCurrentLetter() {
   const dars = yasarnahPages[currentDarsIndex];
   const progressEl = document.getElementById("letterProgress");
@@ -809,7 +941,7 @@ function playCurrentLetter() {
   }
 
   const letter = dars.letters[currentLetterIndex];
-  
+
   document.querySelectorAll(".lesson").forEach((el, index) => {
     el.classList.toggle("active", index === currentLetterIndex);
   });
@@ -823,22 +955,7 @@ function playCurrentLetter() {
   if (letterAudio) letterAudio.pause();
   letterAudio = new Audio(letter.file);
 
-  letterAudio.onended = () => {
-    letterRepeat++;
-    if (letterRepeat < letterRepeatCount) {
-      setTimeout(playCurrentLetter, 400);
-    } else if (isPlayingLetterSequence) {
-      currentLetterIndex++;
-      letterRepeat = 0;
-      setTimeout(playCurrentLetter, 600);
-    } else {
-      setTimeout(() => {
-        const el = document.getElementById(`letter-${currentLetterIndex}`);
-        if (el) el.classList.remove("active");
-      }, 500);
-    }
-  };
-
+  letterAudio.onended = advanceLetterStep;
   letterAudio.play().catch(e => {
     console.error("Letter audio failed, using speech fallback:", e);
     useLetterSpeechFallback(letter.a);
@@ -846,23 +963,15 @@ function playCurrentLetter() {
 }
 
 function useLetterSpeechFallback(text) {
-  if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) {
+    advanceLetterStep();
+    return;
+  }
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = "ar-SA";
   utter.rate = 0.8;
-  utter.onend = () => {
-    letterRepeat++;
-    if (letterRepeat < letterRepeatCount) {
-      setTimeout(playCurrentLetter, 400);
-    } else if (isPlayingLetterSequence) {
-      currentLetterIndex++;
-      letterRepeat = 0;
-      setTimeout(playCurrentLetter, 600);
-    } else {
-      const el = document.getElementById(`letter-${currentLetterIndex}`);
-      if (el) el.classList.remove("active");
-    }
-  };
+  utter.onend = advanceLetterStep;
+  utter.onerror = advanceLetterStep;
   speechSynthesis.speak(utter);
 }
 
