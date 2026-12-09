@@ -272,8 +272,12 @@
             Loading schedule...
         </div>
 
-        <!-- Test & Stop Audio Buttons -->
+        <!-- Auto-Adhan Status & Controls -->
+        <div id="adhanStatus" class="date" style="margin-top: 18px; margin-bottom: 4px; color: #FFD700; text-align: center;">
+            Auto-Adhan: Tap "Enable Auto Adhan" once to allow sound &amp; alerts
+        </div>
         <div class="btn-group">
+            <button class="btn-adhan" onclick="enableAutoAdhan()">🕌 Enable Auto Adhan</button>
             <button class="btn-adhan" onclick="testAdhan()">🔊 Test Adhan Sound</button>
             <button class="btn-stop" id="stopAdhanBtn" onclick="stopAdhan()" style="display:none;">⏹ Stop Adhan</button>
         </div>
