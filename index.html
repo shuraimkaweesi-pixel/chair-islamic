@@ -13,6 +13,21 @@
             font-size: 11px;
             padding: 6px 2px;
         }
+        .video-frame {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #050505;
+        }
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
     </style>
 </head>
 <body>
@@ -52,13 +67,13 @@
             </button>
         </div>
 
-       <!-- Latest Videos -->
-<div class="card">
-  <div class="card-title" data-en="Latest Videos" data-lug="Vidiyo Empya">Latest Videos</div>
-  <div id="youtubeVideos"></div>
-  <a href="videos.html" class="btn-outline" style="width:100%; text-align:center; margin-top:12px;"
-     data-en="Watch All Videos" data-lug="Laba Vidiyo Zonna">Watch All Videos</a>
-</div>
+        <!-- Latest Videos -->
+        <div class="card">
+            <div class="card-title" data-en="Latest Videos" data-lug="Vidiyo Empya">Latest Videos</div>
+            <div id="youtubeVideos"></div>
+            <a href="videos.html" class="btn-outline" style="width:100%; text-align:center; margin-top:12px;"
+               data-en="Watch All Videos" data-lug="Laba Vidiyo Zonna">Watch All Videos</a>
+        </div>
 
         <!-- Share Section -->
         <div class="card">
