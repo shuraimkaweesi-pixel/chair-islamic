@@ -1,15 +1,13 @@
 {
-  "id": "/chair-islamic/",
-  "name": "Chair Islamic TV - 40 Hadith Nawawi",
+  "name": "Chair Islamic TV",
   "short_name": "Chair Islamic",
-  "description": "Complete collection of Imam Nawawi's 42 Hadith with Arabic, English translation, and references. Quran reader, prayer times, and Islamic videos.",
+  "description": "Read Qur'an, explore 40 Hadith Nawawi, check Prayer Times, watch Islamic videos, and learn Yasarnah.",
   "start_url": "/chair-islamic/index.html",
   "scope": "/chair-islamic/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0A0A0A",
   "theme_color": "#0A0A0A",
-  "orientation": "portrait",
-  "categories": ["education", "books", "lifestyle"],
   "icons": [
     {
       "src": "/chair-islamic/logo.png",
@@ -21,23 +19,13 @@
       "src": "/chair-islamic/logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/chair-islamic/screenshot1.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Home Screen"
+      "purpose": "any"
     },
     {
-      "src": "/chair-islamic/screenshot2.png",
-      "sizes": "1080x1920", 
+      "src": "/chair-islamic/logo.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Hadith Reader"
+      "purpose": "maskable"
     }
   ]
 }
