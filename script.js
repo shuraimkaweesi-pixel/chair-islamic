@@ -505,12 +505,74 @@ let countdownInterval = null;
 
 const cleanTime = (timeStr) => timeStr ? timeStr.trim().slice(0, 5) : "";
 
+function setAdhanStatus(msg) {
+  const el = document.getElementById("adhanStatus");
+  if (el) el.textContent = msg;
+}
+
+async function enableAutoAdhan() {
+  if (!adhanAudio) adhanAudio = document.getElementById("adhanAudio");
+
+  if (typeof Notification !== "undefined" && Notification.permission === "default") {
+    try {
+      await Notification.requestPermission();
+    } catch (e) {
+      console.log("Notification request skipped:", e);
+    }
+  }
+
+  if (adhanAudio) {
+    adhanAudio.volume = 1.0;
+    adhanAudio.currentTime = 0;
+    adhanAudio.play().then(() => {
+      adhanAudio.pause();
+      adhanAudio.currentTime = 0;
+      audioUnlocked = true;
+      setAdhanStatus("Auto-Adhan enabled: Will play at Fajr, Dhuhr, Asr, Maghrib & Isha while app is open.");
+    }).catch(() => {
+      setAdhanStatus("Auto-Adhan armed: Tap Test Adhan once if audio is muted by browser.");
+    });
+  } else {
+    setAdhanStatus("Auto-Adhan armed for today's Kampala prayer times.");
+  }
+
+  startAdhanSystem();
+}
+
+function renderPrayerListOnly() {
+  const prayerBox = document.getElementById("prayerBox");
+  if (!prayerBox || !Object.keys(prayerTimings).length) return;
+  const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  prayerBox.innerHTML = prayers.map(p => `
+    <div class="prayer ${p === nextPrayerName ? "next" : ""}">
+      <span>${p}</span>
+      <span>${prayerTimings[p]}</span>
+    </div>
+  `).join("");
+}
+
 async function startAdhanSystem() {
   const prayerBox = document.getElementById("prayerBox");
-  if (!prayerBox) return;
+  const todayStr = new Date().toDateString();
 
   if (!adhanCheckInterval) {
-    adhanCheckInterval = setInterval(checkAdhanTime, 20000);
+    checkAdhanTime();
+    adhanCheckInterval = setInterval(checkAdhanTime, 15000);
+  }
+
+  try {
+    const savedDate = localStorage.getItem("cachedPrayerDate");
+    const savedTimings = JSON.parse(localStorage.getItem("cachedPrayerTimings") || "null");
+    if (savedDate === todayStr && savedTimings && savedTimings.Fajr) {
+      prayerTimings = savedTimings;
+      if (prayerBox) {
+        nextPrayerName = getNextPrayer(prayerTimings);
+        renderPrayerListOnly();
+        startCountdown();
+      }
+    }
+  } catch (e) {
+    console.warn("Prayer cache read skipped:", e);
   }
 
   try {
@@ -527,7 +589,17 @@ async function startAdhanSystem() {
       Isha: cleanTime(data.timings.Isha)
     };
 
-    displayPrayerTimes(data);
+    try {
+      localStorage.setItem("cachedPrayerDate", todayStr);
+      localStorage.setItem("cachedPrayerTimings", JSON.stringify(prayerTimings));
+    } catch (e) {
+      console.warn("Prayer cache write skipped:", e);
+    }
+
+    if (prayerBox) {
+      displayPrayerTimes(data);
+    }
+    checkAdhanTime();
   } catch (err) {
     console.log("Adhan fetch error:", err);
   }
@@ -554,21 +626,8 @@ function displayPrayerTimes(data) {
     dateEl.innerHTML = `${data.date.gregorian.date} | ${data.date.hijri.date} ${data.date.hijri.month.en}`;
   }
 
-  const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-  let html = "";
-
-  prayers.forEach(p => {
-    const isNext = (p === nextPrayerName);
-    html += `
-      <div class="prayer ${isNext ? "next" : ""}">
-        <span>${p}</span>
-        <span>${prayerTimings[p]}</span>
-      </div>`;
-  });
-
-  const prayerBox = document.getElementById("prayerBox");
-  if (prayerBox) prayerBox.innerHTML = html;
-
+  nextPrayerName = getNextPrayer(prayerTimings);
+  renderPrayerListOnly();
   startCountdown();
 }
 
