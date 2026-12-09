@@ -1,139 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yasarnah - Full Lessons</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #0f0f0f;
-            color: #FFD700;
-            margin: 0;
-            padding: 20px;
-            padding-bottom: 95px; /* Space for bottom-nav bar */
-            text-align: center;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasarnah - Full Lessons | Chair Islamic TV</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
 
-        .header {
-            margin-bottom: 20px;
-        }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
 
-        #darsTitle {
-            font-size: 28px;
-            margin: 10px 0 5px;
-            color: #FFD700;
-        }
+    #darsTitle {
+      font-size: 26px;
+      margin: 0;
+    }
 
-        #darsInfo {
-            font-size: 16px;
-            color: #ccc;
-            margin-bottom: 10px;
-        }
+    #darsInfo {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 4px 0 10px;
+    }
 
-        #letterProgress {
-            color: #999;
-            font-size: 14px;
-            min-height: 20px;
-        }
+    #letterProgress {
+      color: var(--gold-bright);
+      font-size: 14px;
+      min-height: 20px;
+      font-weight: 600;
+    }
 
-        #lessonBox {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            max-width: 500px;
-            margin: 0 auto;
-            direction: rtl; /* Arabic right-to-left flow */
-        }
+    .dars-jump {
+      max-width: 500px;
+      margin: 0 auto 14px;
+    }
 
-        .lesson {
-            background: #1a1a1a;
-            padding: 20px 5px;
-            border-radius: 12px;
-            transition: 0.2s;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
+    #lessonBox {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      direction: rtl;
+    }
 
-        .lesson:active { transform: scale(0.95); }
+    .lesson {
+      margin-bottom: 0;
+      padding: 18px 6px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 1.5px solid var(--gold-border);
+      user-select: none;
+    }
 
-        .lesson.active {
-            border: 2px solid #FFD700;
-            background: #252525;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-        }
+    .lesson:active {
+      transform: scale(0.95);
+    }
 
-        .arabic {
-            font-size: 48px;
-            margin-bottom: 5px;
-            line-height: 1.2;
-        }
+    .lesson .arabic {
+      font-size: 46px;
+      line-height: 1.25;
+      text-align: center;
+      margin-bottom: 4px;
+    }
 
-        .name {
-            font-size: 13px;
-            color: #ddd;
-        }
+    .name {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
-        #darsCounter {
-            margin: 20px 0;
-            font-size: 14px;
-            color: #777;
-        }
+    #darsCounter {
+      margin: 18px 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
 
-        .controls {
-            margin-top: 15px;
-        }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 500px;
+      margin: 10px auto 0;
+    }
 
-        button {
-            background: #FFD700;
-            color: black;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            margin: 5px;
-            transition: 0.2s;
-        }
+    .controls button {
+      width: auto;
+      margin-top: 0;
+      padding: 11px 16px;
+    }
 
-        button:active { background: #e6c200; transform: translateY(2px); }
-        
-        button#letterPlayBtn { background: #4CAF50; color: white; }
+    .repeat-btn.active-repeat {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0a0a0a;
+      border-color: var(--gold);
+    }
 
-        /* Ensure 6 tabs fit cleanly on small mobile screens */
-        .bottom-nav a {
-            font-size: 11px;
-            padding: 6px 2px;
-        }
-    </style>
+    .bottom-nav a {
+      font-size: 11px;
+      padding: 6px 2px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="header">
-    <h1 id="darsTitle">Loading...</h1>
+<div class="container">
+  <div class="header">
+    <div class="title-row">
+      <img src="logo.png" width="44" height="44" class="logo-header" alt="Chair Islamic TV Logo">
+      <h1 id="darsTitle">Loading...</h1>
+    </div>
     <p id="darsInfo">Please wait</p>
     <div id="letterProgress">Tap any letter to start</div>
+  </div>
+
+  <div class="dars-jump">
+    <select id="darsSelect" aria-label="Jump to Dars" onchange="loadDars(parseInt(this.value, 10))"></select>
+  </div>
+
+  <div id="lessonBox"></div>
+
+  <div id="darsCounter">Page 0 / 0</div>
+
+  <div class="controls">
+    <button class="btn-outline" onclick="changeDars(-1)">⬅ Previous</button>
+    <button class="btn-gold" id="letterPlayBtn" onclick="toggleLetterSequence()">▶ Play All</button>
+    <button class="btn-outline" onclick="changeDars(1)">Next ➡</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn-outline repeat-btn active-repeat" id="rep-1" onclick="setRepeat(1)">1x</button>
+    <button class="btn-outline repeat-btn" id="rep-3" onclick="setRepeat(3)">3x</button>
+    <button class="btn-stop" onclick="stopLetterLesson()">⏸ Stop</button>
+  </div>
 </div>
 
-<div id="lessonBox"></div>
-
-<div id="darsCounter">Page 0 / 0</div>
-
-<div class="controls">
-    <button onclick="changeDars(-1)">⬅ Previous</button>
-    <button id="letterPlayBtn" onclick="toggleLetterSequence()">▶ Play All</button>
-    <button onclick="changeDars(1)">Next ➡</button>
-</div>
-
-<div class="controls">
-    <button onclick="setRepeat(1)" style="background:#555; color:white;">1x</button>
-    <button onclick="setRepeat(3)" style="background:#555; color:white;">3x</button>
-    <button onclick="stopLetterLesson()" style="background:#f44336; color:white;">⏸ Stop</button>
-</div>
-
-<!-- BOTTOM NAVIGATION (WITH HOME & YASARNAH ACTIVE) -->
+<!-- BOTTOM NAVIGATION -->
 <div class="bottom-nav">
   <a href="index.html">🏠<br><span>Home</span></a>
   <a href="quran.html">📖<br><span>Quran</span></a>
@@ -388,145 +403,181 @@ let letterRepeat = 0;
 let letterRepeatCount = 1;
 let isPlayingSequence = false;
 let currentAudio = null;
+let stepTimer = null;
+
+function populateDarsSelect() {
+  const select = document.getElementById("darsSelect");
+  if (!select) return;
+  select.innerHTML = yasarnahPages.map((d, idx) =>
+    `<option value="${idx}">${d.title}</option>`
+  ).join("");
+}
 
 function loadDars(index) {
-    stopLetterLesson();
-    currentDarsIndex = index;
-    const dars = yasarnahPages[index];
+  if (index < 0 || index >= yasarnahPages.length) return;
+  stopLetterLesson();
+  currentDarsIndex = index;
+  const dars = yasarnahPages[index];
 
-    document.getElementById("darsTitle").innerText = dars.title;
-    document.getElementById("darsInfo").innerText = dars.info;
-    document.getElementById("darsCounter").innerText = `Page ${index + 1} / ${yasarnahPages.length}`;
-    document.getElementById("letterProgress").innerText = "Tap any letter to hear it";
+  const select = document.getElementById("darsSelect");
+  if (select) select.value = String(index);
 
-    const box = document.getElementById("lessonBox");
-    box.innerHTML = "";
-    dars.letters.forEach((l, i) => {
-        const div = document.createElement("div");
-        div.className = "lesson";
-        div.id = `letter-${i}`;
-        div.onclick = () => startLetter(i);
-        div.innerHTML = `<div class="arabic">${l.a}</div><div class="name">${l.name}</div>`;
-        box.appendChild(div);
-    });
+  document.getElementById("darsTitle").innerText = dars.title;
+  document.getElementById("darsInfo").innerText = dars.info;
+  document.getElementById("darsCounter").innerText = `Page ${index + 1} / ${yasarnahPages.length}`;
+  document.getElementById("letterProgress").innerText = "Tap any letter to hear it";
+
+  const box = document.getElementById("lessonBox");
+  box.innerHTML = "";
+  dars.letters.forEach((l, i) => {
+    const div = document.createElement("div");
+    div.className = "lesson";
+    div.id = `letter-${i}`;
+    div.onclick = () => startLetter(i);
+    div.innerHTML = `<div class="arabic">${l.a}</div><div class="name">${l.name}</div>`;
+    box.appendChild(div);
+  });
 }
 
 function startLetter(i) {
-    stopLetterLesson();
-    currentLetterIndex = i;
+  stopLetterLesson();
+  currentLetterIndex = i;
+  letterRepeat = 0;
+  isPlayingSequence = false;
+  playCurrentLetter();
+}
+
+function advanceAfterLetter() {
+  if (currentLetterIndex === null) return;
+  letterRepeat++;
+  if (letterRepeat < letterRepeatCount) {
+    stepTimer = setTimeout(playCurrentLetter, 400);
+  } else if (isPlayingSequence) {
+    currentLetterIndex++;
     letterRepeat = 0;
-    isPlayingSequence = false;
-    playCurrentLetter();
+    stepTimer = setTimeout(playCurrentLetter, 600);
+  } else {
+    const finishedIdx = currentLetterIndex;
+    stepTimer = setTimeout(() => {
+      const el = document.getElementById(`letter-${finishedIdx}`);
+      if (el) el.classList.remove("active");
+    }, 500);
+  }
 }
 
 function playCurrentLetter() {
-    const dars = yasarnahPages[currentDarsIndex];
-    if (currentLetterIndex === null || currentLetterIndex >= dars.letters.length) {
-        stopLetterLesson();
-        document.getElementById("letterProgress").innerText = "Dars complete! Alhamdulillah";
-        return;
-    }
+  const dars = yasarnahPages[currentDarsIndex];
+  if (currentLetterIndex === null || currentLetterIndex >= dars.letters.length) {
+    stopLetterLesson();
+    document.getElementById("letterProgress").innerText = "Dars complete! Alhamdulillah";
+    return;
+  }
 
-    const letter = dars.letters[currentLetterIndex];
-    highlightLetter(currentLetterIndex);
-    document.getElementById("letterProgress").innerText = `Playing: ${letter.name} (${letterRepeat + 1}/${letterRepeatCount})`;
+  const letter = dars.letters[currentLetterIndex];
+  highlightLetter(currentLetterIndex);
+  document.getElementById("letterProgress").innerText =
+    `Playing: ${letter.name} (${letterRepeat + 1}/${letterRepeatCount})`;
 
-    if (currentAudio) currentAudio.pause();
-    currentAudio = new Audio(letter.file);
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
 
-    currentAudio.onended = () => {
-        letterRepeat++;
-        if (letterRepeat < letterRepeatCount) {
-            setTimeout(playCurrentLetter, 400);
-        } else {
-            if (isPlayingSequence) {
-                currentLetterIndex++;
-                letterRepeat = 0;
-                setTimeout(playCurrentLetter, 600);
-            } else {
-                setTimeout(() => {
-                    const el = document.getElementById(`letter-${currentLetterIndex}`);
-                    if (el) el.classList.remove("active");
-                }, 500);
-            }
-        }
-    };
+  currentAudio = new Audio(letter.file);
+  currentAudio.onended = advanceAfterLetter;
+  currentAudio.onerror = () => {
+    useSpeechFallback(letter.a);
+  };
 
-    currentAudio.play().catch(e => {
-        console.error("Audio error:", e);
-        useSpeechFallback(letter.a);
-    });
+  currentAudio.play().catch(err => {
+    console.warn("Audio fallback triggered:", err);
+    useSpeechFallback(letter.a);
+  });
 }
 
 function useSpeechFallback(text) {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'ar-SA';
-    utter.rate = 0.8;
-    utter.onend = () => {
-        letterRepeat++;
-        if (letterRepeat < letterRepeatCount) {
-            setTimeout(playCurrentLetter, 400);
-        } else if (isPlayingSequence) {
-            currentLetterIndex++;
-            letterRepeat = 0;
-            setTimeout(playCurrentLetter, 600);
-        } else {
-            const el = document.getElementById(`letter-${currentLetterIndex}`);
-            if (el) el.classList.remove("active");
-        }
-    };
-    speechSynthesis.speak(utter);
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("letterProgress").innerText = "Audio unavailable on this device";
+    advanceAfterLetter();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ar-SA";
+  utter.rate = 0.8;
+  utter.onend = advanceAfterLetter;
+  utter.onerror = advanceAfterLetter;
+  window.speechSynthesis.speak(utter);
 }
 
 function changeDars(step) {
-    let newIndex = currentDarsIndex + step;
-    if (newIndex >= 0 && newIndex < yasarnahPages.length) {
-        loadDars(newIndex);
-    }
+  const newIndex = currentDarsIndex + step;
+  if (newIndex >= 0 && newIndex < yasarnahPages.length) {
+    loadDars(newIndex);
+  }
 }
 
 function toggleLetterSequence() {
-    const btn = document.getElementById("letterPlayBtn");
-    if (isPlayingSequence) {
-        stopLetterLesson();
-    } else {
-        currentLetterIndex = 0;
-        letterRepeat = 0;
-        isPlayingSequence = true;
-        btn.innerText = "⏸ Stop All";
-        btn.style.background = "#f44336";
-        playCurrentLetter();
-    }
+  const btn = document.getElementById("letterPlayBtn");
+  if (isPlayingSequence) {
+    stopLetterLesson();
+  } else {
+    stopLetterLesson();
+    currentLetterIndex = 0;
+    letterRepeat = 0;
+    isPlayingSequence = true;
+    btn.innerText = "⏸ Stop All";
+    btn.className = "btn-stop";
+    playCurrentLetter();
+  }
 }
 
 function stopLetterLesson() {
-    if (currentAudio) currentAudio.pause();
-    speechSynthesis.cancel();
-    isPlayingSequence = false;
-    currentLetterIndex = null;
-    letterRepeat = 0;
-    
-    const btn = document.getElementById("letterPlayBtn");
+  if (stepTimer) {
+    clearTimeout(stepTimer);
+    stepTimer = null;
+  }
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  isPlayingSequence = false;
+  currentLetterIndex = null;
+  letterRepeat = 0;
+
+  const btn = document.getElementById("letterPlayBtn");
+  if (btn) {
     btn.innerText = "▶ Play All";
-    btn.style.background = "#4CAF50";
-    
-    document.querySelectorAll(".lesson").forEach(l => l.classList.remove("active"));
+    btn.className = "btn-gold";
+  }
+
+  document.querySelectorAll(".lesson").forEach(l => l.classList.remove("active"));
 }
 
 function setRepeat(num) {
-    letterRepeatCount = num;
-    document.getElementById("letterProgress").innerText = `Repeat set to ${num}x`;
+  letterRepeatCount = num;
+  document.querySelectorAll(".repeat-btn").forEach(b => b.classList.remove("active-repeat"));
+  const activeBtn = document.getElementById(`rep-${num}`);
+  if (activeBtn) activeBtn.classList.add("active-repeat");
+  document.getElementById("letterProgress").innerText = `Repeat set to ${num}x`;
 }
 
 function highlightLetter(i) {
-    document.querySelectorAll(".lesson").forEach((el, index) => {
-        el.classList.toggle("active", index === i);
-    });
-    const activeEl = document.getElementById(`letter-${i}`);
-    if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.querySelectorAll(".lesson").forEach((el, index) => {
+    el.classList.toggle("active", index === i);
+  });
+  const activeEl = document.getElementById(`letter-${i}`);
+  if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-window.onload = () => loadDars(0);
+window.addEventListener("beforeunload", stopLetterLesson);
+window.addEventListener("DOMContentLoaded", () => {
+  populateDarsSelect();
+  loadDars(0);
+});
 </script>
 
 </body>
