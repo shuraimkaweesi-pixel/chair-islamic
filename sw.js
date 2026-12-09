@@ -1,5 +1,5 @@
-const CACHE_NAME = 'chair-islamic-v13';
-const URLS_TO_CACHE = [
+const CACHE_NAME = 'chair-islamic-v14';
+const CORE_ASSETS = [
   '/chair-islamic/',
   '/chair-islamic/index.html',
   '/chair-islamic/hadith.html',
@@ -11,16 +11,30 @@ const URLS_TO_CACHE = [
   '/chair-islamic/styles.css',
   '/chair-islamic/hadiths.json',
   '/chair-islamic/manifest.json',
-  '/chair-islamic/logo.png',
+  '/chair-islamic/logo.png'
+];
+
+const EXTERNAL_PRECACHE = [
   'https://api.alquran.cloud/v1/quran/quran-uthmani',
   'https://api.alquran.cloud/v1/quran/en.sahih'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(URLS_TO_CACHE))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async cache => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(
+        EXTERNAL_PRECACHE.map(async url => {
+          try {
+            const res = await fetch(url);
+            if (res.ok) await cache.put(url, res);
+          } catch (e) {
+            // Ignore optional external pre-cache failure during install
+          }
+        })
+      );
+      await self.skipWaiting();
+    })
   );
 });
 
@@ -35,22 +49,27 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+
+  const requestUrl = new URL(event.request.url);
   const url = event.request.url;
 
-  // Keep Qur'an audio streaming OTA (never cache audio files)
-  if (url.includes('everyayah.com') || url.endsWith('.mp3')) {
+  // Keep Qur'an & Adhan audio streaming OTA (never cache audio files)
+  if (url.includes('everyayah.com') || requestUrl.pathname.endsWith('.mp3')) {
     event.respondWith(fetch(event.request));
     return;
   }
 
-  // Runtime cache for any individual Qur'an API calls
+  // Runtime cache for Qur'an API calls
   if (url.includes('api.alquran.cloud')) {
     event.respondWith(
       caches.match(event.request).then(cached => {
         if (cached) return cached;
         return fetch(event.request).then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
           return response;
         });
       })
@@ -58,10 +77,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Standard offline-first cache for app files
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => response || fetch(event.request))
-      .catch(() => caches.match('/chair-islamic/index.html'))
-  );
+  // Network-first for same-origin app pages, scripts, styles, and JSON so updates show promptly
+  if (requestUrl.origin === self.location.origin) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match('/chair-islamic/index.html')))
+    );
+  }
 });
