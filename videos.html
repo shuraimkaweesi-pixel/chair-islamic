@@ -1,30 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latest Videos | Chair Islamic TV</title>
-<style>
-body{background:#0f0f0f;color:#FFD700;font-family:Arial,sans-serif;margin:0;padding:20px;text-align:center;}
-h1,h2{color:#FFD700;}
-iframe{width:80%;height:315px;margin:20px auto;display:block;border:none;}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#000;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333;}
-.bottom-nav a{color:#FFD700;text-decoration:none;font-size:14px;flex:1;text-align:center;}
-.bottom-nav a:hover{color:white;}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latest Videos | Chair Islamic TV</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bottom-nav a {
+      font-size: 11px;
+      padding: 6px 2px;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050505;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
-<h1>Latest Videos</h1>
-<iframe src="https://www.youtube.com/embed/zGIBIOMA0PQ" allowfullscreen></iframe>
-<iframe src="https://www.youtube.com/embed/ZGwG7UBlFCc" allowfullscreen></iframe>
+  <div class="container">
+    <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:10px;">
+      <img src="logo.png" width="44" height="44" class="logo-header" alt="Chair Islamic TV Logo">
+      <h1 style="margin:0;">🎥 Latest Videos</h1>
+    </div>
+    <p class="page-header" style="text-align:center;">Watch Islamic reminders, Qur'an recitations &amp; teachings</p>
 
-<!-- Bottom Navigation -->
-<div class="bottom-nav">
-<a href="index.html">🏠 Home</a>
-<a href="quran.html">📖 Quran</a>
-<a href="hadith.html">📜 Hadith</a>
-<a href="prayer.html">🕌 Prayer</a>
-<a href="videos.html">🎥 Videos</a>
-</div>
+    <div id="offlineNotice" class="alert" style="display:none; margin-bottom:16px; text-align:center;">
+      You are currently offline. Connect to the internet to stream embedded YouTube videos.
+    </div>
+
+    <div class="card">
+      <div class="card-title">Featured Video 1</div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/zGIBIOMA0PQ" title="Chair Islamic TV Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Featured Video 2</div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/ZGwG7UBlFCc" title="Chair Islamic TV Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <div class="card-title">More from Chair Islamic TV</div>
+      <p class="text-body">Explore more videos and teachings across the app.</p>
+      <a href="index.html" class="btn-gold">🏠 Back to Home</a>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a href="index.html">🏠<br>Home</a>
+    <a href="quran.html">📖<br>Quran</a>
+    <a href="hadith.html">📜<br>Hadith</a>
+    <a href="prayer.html">🕌<br>Prayer</a>
+    <a href="videos.html" class="active">🎥<br>Videos</a>
+    <a href="yasarnah.html">📘<br>Yasarnah</a>
+  </div>
+
+  <script>
+    function updateOfflineNotice() {
+      const notice = document.getElementById("offlineNotice");
+      if (!notice) return;
+      notice.style.display = navigator.onLine ? "none" : "block";
+    }
+    window.addEventListener("online", updateOfflineNotice);
+    window.addEventListener("offline", updateOfflineNotice);
+    window.addEventListener("DOMContentLoaded", updateOfflineNotice);
+  </script>
+  <script src="script.js"></script>
 </body>
 </html>
