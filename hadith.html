@@ -13,6 +13,20 @@
       font-size: 11px;
       padding: 6px 2px;
     }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .filter-btn {
+      flex: 1;
+      margin-top: 0;
+    }
+    .filter-btn.active-filter {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0a0a0a;
+      border-color: var(--gold);
+    }
     .hadith-item {
       cursor: pointer;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -37,6 +51,10 @@
 
     <div class="card">
       <input type="text" id="hadithSearch" placeholder="Search by number, keyword, or Arabic..." onkeyup="searchHadith()">
+      <div class="filter-row">
+        <button id="filterAllBtn" class="btn-outline filter-btn active-filter" onclick="setSavedFilter(false)">📜 All Hadiths</button>
+        <button id="filterSavedBtn" class="btn-outline filter-btn" onclick="setSavedFilter(true)">💛 Saved (<span id="savedCount">0</span>)</button>
+      </div>
     </div>
 
     <div id="hadithList">
@@ -61,17 +79,48 @@
 
   <script>
     // ===============================
-    // LOAD HADITH FROM JSON
+    // LOAD & FILTER HADITH FROM JSON
     // ===============================
     let allHadiths = [];
     let speakingHadithId = null;
+    let showSavedOnly = false;
+
+    function getSavedHadiths() {
+      try {
+        const list = JSON.parse(localStorage.getItem('savedHadiths') || '[]');
+        return Array.isArray(list) ? list.map(Number) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateSavedBadge() {
+      const countEl = document.getElementById('savedCount');
+      if (countEl) {
+        countEl.textContent = String(getSavedHadiths().length);
+      }
+    }
+
+    function setSavedFilter(savedOnly) {
+      stopHadithSpeech();
+      showSavedOnly = Boolean(savedOnly);
+
+      const allBtn = document.getElementById('filterAllBtn');
+      const savedBtn = document.getElementById('filterSavedBtn');
+      if (allBtn) allBtn.classList.toggle('active-filter', !showSavedOnly);
+      if (savedBtn) savedBtn.classList.toggle('active-filter', showSavedOnly);
+
+      applyHadithFilters();
+    }
 
     async function loadHadiths() {
+      updateSavedBadge();
       try {
         const response = await fetch('hadiths.json');
         if (!response.ok) throw new Error("File not found");
-        allHadiths = await response.json();
-        renderHadiths(allHadiths);
+        const data = await response.json();
+        allHadiths = Array.isArray(data) ? data : (data.hadiths || []);
+        applyHadithFilters();
       } catch (err) {
         console.error(err);
         document.getElementById('hadithList').innerHTML =
@@ -79,26 +128,51 @@
       }
     }
 
+    function applyHadithFilters() {
+      const term = (document.getElementById('hadithSearch').value || '').toLowerCase().trim();
+      const savedIds = getSavedHadiths();
+
+      const filtered = allHadiths.filter(h => {
+        const matchesSaved = !showSavedOnly || savedIds.includes(Number(h.id));
+        const matchesTerm = !term ||
+          String(h.title || '').toLowerCase().includes(term) ||
+          String(h.arabic || '').includes(term) ||
+          String(h.english || '').toLowerCase().includes(term) ||
+          String(h.id) === term;
+        return matchesSaved && matchesTerm;
+      });
+
+      renderHadiths(filtered);
+    }
+
     function renderHadiths(hadiths) {
       const container = document.getElementById('hadithList');
+      const savedIds = getSavedHadiths();
+      updateSavedBadge();
+
       if (hadiths.length === 0) {
-        container.innerHTML = '<div class="card"><p class="text-body">No matching Hadiths found.</p></div>';
+        const emptyMsg = showSavedOnly
+          ? 'No saved Hadiths yet. Tap "🤍 Save" on any Hadith card to keep it here.'
+          : 'No matching Hadiths found.';
+        container.innerHTML = `<div class="card"><p class="text-body">${emptyMsg}</p></div>`;
         return;
       }
 
       container.innerHTML = hadiths.map(h => {
-        const isSpeaking = speakingHadithId === h.id;
+        const idNum = Number(h.id);
+        const isSpeaking = speakingHadithId === idNum;
+        const isSaved = savedIds.includes(idNum);
         return `
-          <div class="card hadith-item ${isSpeaking ? 'speaking' : ''}" id="hadith${h.id}" onclick="toggleReadHadith(${h.id})">
-            <div class="card-title">Hadith ${h.id} of 40 - ${h.title}</div>
+          <div class="card hadith-item ${isSpeaking ? 'speaking' : ''}" id="hadith${idNum}" onclick="toggleReadHadith(${idNum})">
+            <div class="card-title">Hadith ${idNum} of 40 - ${h.title}</div>
             <p class="arabic" dir="rtl">${h.arabic}</p>
             <div class="divider"></div>
             <p class="text-body">${h.english}</p>
             <div class="badge">${h.reference}</div>
-            <div class="read-hint" id="hint-${h.id}">${isSpeaking ? '🔊 Reading aloud... (tap to stop)' : '🔊 Tap card to read aloud'}</div>
+            <div class="read-hint" id="hint-${idNum}">${isSpeaking ? '🔊 Reading aloud... (tap to stop)' : '🔊 Tap card to read aloud'}</div>
             <div class="btn-group">
-              <button class="btn-outline" onclick="event.stopPropagation(); shareHadith(${h.id})">📤 Share</button>
-              <button class="btn-outline" onclick="event.stopPropagation(); saveHadith(${h.id})">🤍 Save</button>
+              <button class="btn-outline" onclick="event.stopPropagation(); shareHadith(${idNum})">📤 Share</button>
+              <button class="btn-outline" onclick="event.stopPropagation(); saveHadith(${idNum})">${isSaved ? '💛 Saved' : '🤍 Save'}</button>
             </div>
           </div>
         `;
@@ -127,17 +201,16 @@
         return;
       }
 
-      // If tapping the Hadith currently being read, stop it
       if (speakingHadithId === id) {
         stopHadithSpeech();
         return;
       }
 
-      const h = allHadiths.find(x => x.id === id);
+      const h = allHadiths.find(x => Number(x.id) === Number(id));
       if (!h) return;
 
       stopHadithSpeech();
-      speakingHadithId = id;
+      speakingHadithId = Number(id);
 
       const card = document.getElementById(`hadith${id}`);
       const hint = document.getElementById(`hint-${id}`);
@@ -153,19 +226,19 @@
       englishUtterance.rate = 0.95;
 
       englishUtterance.onend = () => {
-        if (speakingHadithId === id) {
+        if (speakingHadithId === Number(id)) {
           stopHadithSpeech();
         }
       };
 
       arabicUtterance.onerror = () => {
-        if (speakingHadithId === id) {
+        if (speakingHadithId === Number(id)) {
           window.speechSynthesis.speak(englishUtterance);
         }
       };
 
       englishUtterance.onerror = () => {
-        if (speakingHadithId === id) {
+        if (speakingHadithId === Number(id)) {
           stopHadithSpeech();
         }
       };
@@ -181,21 +254,14 @@
     // ===============================
     function searchHadith() {
       stopHadithSpeech();
-      const term = document.getElementById('hadithSearch').value.toLowerCase().trim();
-      const filtered = allHadiths.filter(h =>
-        h.title.toLowerCase().includes(term) ||
-        h.arabic.includes(term) ||
-        h.english.toLowerCase().includes(term) ||
-        h.id.toString() === term
-      );
-      renderHadiths(filtered);
+      applyHadithFilters();
     }
 
     // ===============================
     // SHARE HADITH
     // ===============================
     function shareHadith(id) {
-      const h = allHadiths.find(x => x.id === id);
+      const h = allHadiths.find(x => Number(x.id) === Number(id));
       if (!h) return;
       const text = `${h.arabic}\n\n${h.english}\n\nRef: ${h.reference}\n\nShared via Chair Islamic TV`;
       if (navigator.share) {
@@ -207,17 +273,25 @@
     }
 
     // ===============================
-    // SAVE HADITH
+    // SAVE / REMOVE HADITH
     // ===============================
     function saveHadith(id) {
-      let saved = JSON.parse(localStorage.getItem('savedHadiths') || '[]');
-      if (!saved.includes(id)) {
-        saved.push(id);
+      const numId = Number(id);
+      let saved = getSavedHadiths();
+      const exists = saved.includes(numId);
+
+      if (!exists) {
+        saved.push(numId);
         localStorage.setItem('savedHadiths', JSON.stringify(saved));
-        alert(`🤍 Hadith ${id} saved to your favorites!`);
+        alert(`💛 Hadith ${numId} saved to your favorites!`);
       } else {
-        alert('This Hadith is already in your saved list.');
+        saved = saved.filter(item => item !== numId);
+        localStorage.setItem('savedHadiths', JSON.stringify(saved));
+        alert(`Hadith ${numId} removed from saved favorites.`);
       }
+
+      updateSavedBadge();
+      applyHadithFilters();
     }
 
     // Initialize
