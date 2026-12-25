@@ -33,5 +33,705 @@
     "arabic": "لا يبولن أحدُكم في الماء الدائم الذي لا يجري ، ثم يَغْتَسِلُ منه",
     "english": "None of you should urinate into stagnant water that does not flow, and then bathe in it.",
     "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 5 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 6,
+    "title": "Purifying a Vessel Licked by a Dog",
+    "arabic": "إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيَغْسِلْهُ سَبْعاً",
+    "english": "When a dog drinks from the vessel of any one of you, let him wash it seven times.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 6 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 7,
+    "title": "The Prophet's Description of Wuḍūʾ",
+    "arabic": "أَنَّ عُثْمَانَ بْنَ عَفَّانَ دَعَا بِوَضُوءٍ فَأَفْرَغَ عَلَى يَدَيْهِ مِنْ إِنَائِهِ فَغَسَلَهُمَا ثَلاَثَ مَرَّاتٍ ، ثُمَّ أَدْخَلَ يَمِينَهُ فِي الْوَضُوءِ ، ثُمَّ تَمَضْمَضَ وَاسْتَنْشَقَ وَاسْتَنْثَرَ ، ثُمَّ غَسَلَ وَجْهَهُ ثَلاَثاً وَيَدَيْهِ إِلَى الْمِرْفَقَيْنِ ثَلاَثاً ، ثُمَّ مَسَحَ بِرَأْسِهِ ، ثُمَّ غَسَلَ كُلَّ رِجْلٍ ثَلاَثاً ، ثُمَّ قَالَ : رَأَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَتَوَضَّأُ نَحْوَ وُضُوئِي هَذَا",
+    "english": "ʿUthmān ibn ʿAffān called for ablution water, poured from his vessel over his hands, and washed them three times. Then he put his right hand into the water, rinsed his mouth, inhaled water into his nose, and blew it out. Then he washed his face three times and his arms up to the elbows three times, then wiped his head, then washed each foot three times. Then he said: 'I saw the Prophet (peace and blessings be upon him) perform ablution like this ablution of mine.'",
+    "reference": "Ḥumrān (freed slave of ʿUthmān) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 7 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 8,
+    "title": "Wiping the Head Front to Back and Back to Front",
+    "arabic": "رَأَيْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ تَوَضَّأَ فَمَسَحَ رَأْسَهُ بِيَدَيْهِ فَأَقْبَلَ بِهِمَا وَأَدْبَرَ ، بَدَأَ بِمُقَدَّمِ رَأْسِهِ حَتَّى ذَهَبَ بِهِمَا إِلَى قَفَاهُ ، ثُمَّ رَدَّهُمَا إِلَى الْمَكَانِ الَّذِي بَدَأَ مِنْهُ",
+    "english": "I saw the Messenger of Allah (peace and blessings be upon him) perform ablution: he wiped his head with both hands, moving them forward and backward. He started from the front of his head until he took them to the back of his neck, then returned them to the place where he had begun.",
+    "reference": "ʿAbdullāh ibn Zayd (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 8 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 9,
+    "title": "Beginning with the Right Side",
+    "arabic": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُعْجِبُهُ التَّيَمُّنُ فِي تَنَعُّلِهِ وَتَرَجُّلِهِ وَطُهُورِهِ وَفِي شَأْنِهِ كُلِّهِ",
+    "english": "The Messenger of Allah (peace and blessings be upon him) liked to begin with the right side when putting on his sandals, combing his hair, purifying himself, and in all of his affairs.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 9 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 10,
+    "title": "Brightness of the Limbs from Wuḍūʾ",
+    "arabic": "إِنَّ أُمَّتِي يُدْعَوْنَ يَوْمَ الْقِيَامَةِ غُرّاً مُحَجَّلِينَ مِنْ آثَارِ الْوُضُوءِ ، فَمَنِ اسْتَطَاعَ مِنْكُمْ أَنْ يُطِيلَ غُرَّتَهُ فَلْيَفْعَلْ",
+    "english": "Indeed, my nation will be called on the Day of Resurrection with bright faces, hands, and feet from the traces of ablution (wuḍūʾ). So whoever among you is able to lengthen his brightness, let him do so.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 10 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 11,
+    "title": "Purification When Entering the Restroom",
+    "arabic": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا دَخَلَ الْخَلاَءَ قَالَ : اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+    "english": "When the Messenger of Allah (peace and blessings be upon him) entered the restroom, he would say: 'O Allah, I seek refuge in You from male and female devils.'",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 11 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 12,
+    "title": "Not Facing the Qiblah When Relieving Oneself",
+    "arabic": "إِذَا أَتَيْتُمُ الْغَائِطَ فَلاَ تَسْتَقْبِلُوا الْقِبْلَةَ بِغَائِطٍ وَلاَ بَوْلٍ ، وَلاَ تَسْتَدْبِرُوهَا ، وَلَكِنْ شَرِّقُوا أَوْ غَرِّبُوا",
+    "english": "When you go to relieve yourselves, do not face the Qiblah nor turn your backs to it while defecating or urinating; rather, face east or west.",
+    "reference": "Abū Ayyūb al-Anṣārī (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 12 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 13,
+    "title": "Exception Inside Buildings",
+    "arabic": "رَقِيتُ يَوْماً عَلَى بَيْتِ حَفْصَةَ ، فَرَأَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَلَى حَاجَتِهِ ، مُسْتَقْبِلَ الشَّامِ مُسْتَدْبِرَ الْكَعْبَةِ",
+    "english": "One day I went up onto the roof of Ḥafṣah's house and saw the Prophet (peace and blessings be upon him) relieving himself, facing Syria (al-Shām) with his back toward the Kaʿbah.",
+    "reference": "ʿAbdullāh ibn ʿUmar (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 13 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 14,
+    "title": "Using Water for Cleaning (Istinjāʾ)",
+    "arabic": "كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَدْخُلُ الْخَلاَءَ ، فَأَحْمِلُ أَنَا وَغُلاَمٌ نَحْوِي إِدَاوَةً مِنْ مَاءٍ وَعَنَزَةً ، فَيَسْتَنْجِي بِالْمَاءِ",
+    "english": "The Prophet (peace and blessings be upon him) used to enter the area to relieve himself, and I and a boy of my age would carry a vessel of water and a small spear, and he would clean himself with water (istinjāʾ).",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 14 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 15,
+    "title": "Not Touching the Private Part or Cleaning with the Right Hand",
+    "arabic": "إِذَا شَرِبَ أَحَدُكُمْ فَلاَ يَتَنَفَّسْ فِي الإِنَاءِ ، وَإِذَا أَتَى الْخَلاَءَ فَلاَ يَمَسَّ ذَكَرَهُ بِيَمِينِهِ ، وَلاَ يَتَمَسَّحْ بِيَمِينِهِ",
+    "english": "When any one of you drinks, he should not breathe into the vessel. And when he goes to relieve himself, he should not touch his private part with his right hand, nor clean himself with his right hand.",
+    "reference": "Abū Qatādah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 15 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 16,
+    "title": "The Two Graves Being Punished",
+    "arabic": "مَرَّ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِقَبْرَيْنِ فَقَالَ : إِنَّهُمَا لَيُعَذَّبَانِ ، وَمَا يُعَذَّبَانِ فِي كَبِيرٍ ، أَمَّا أَحَدُهُمَا فَكَانَ لاَ يَسْتَتِرُ مِنَ الْبَوْلِ ، وَأَمَّا الآخَرُ فَكَانَ يَمْشِي بِالنَّمِيمَةِ",
+    "english": "The Prophet (peace and blessings be upon him) passed by two graves and said: 'Indeed, they are both being punished, and they are not being punished for something difficult to avoid. As for one of them, he did not guard himself against urine; and as for the other, he used to walk about spreading gossip (namīmah).'",
+    "reference": "ʿAbdullāh ibn ʿAbbās (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 16 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 17,
+    "title": "The Merit of Using the Siwāk (Tooth-Stick)",
+    "arabic": "لَوْلاَ أَنْ أَشُقَّ عَلَى أُمَّتِي لأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلاَةٍ",
+    "english": "Were it not that I would place a hardship upon my nation, I would have commanded them to use the siwāk (tooth-stick) before every prayer.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 17 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 18,
+    "title": "Using the Siwāk Upon Waking for Night Prayer",
+    "arabic": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا قَامَ مِنَ اللَّيْلِ يَشُوصُ فَاهُ بِالسِّوَاكِ",
+    "english": "When the Messenger of Allah (peace and blessings be upon him) woke up at night (to pray), he would clean his mouth with the siwāk.",
+    "reference": "Ḥudhayfah ibn al-Yamān (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 18 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 19,
+    "title": "Using the Siwāk Before Passing Away",
+    "arabic": "دَخَلَ عَبْدُ الرَّحْمَنِ بْنُ أَبِي بَكْرٍ عَلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَنَا مُسْنِدَتُهُ إِلَى صَدْرِي ، وَمَعَ عَبْدِ الرَّحْمَنِ سِوَاكٌ رَطْبٌ يَسْتَنُّ بِهِ ، فَأَبَدَّهُ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَصَرَهُ ، فَأَخَذْتُ السِّوَاكَ فَقَصَمْتُهُ وَطَيَّبْتُهُ ، ثُمَّ دَفَعْتُهُ إِلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَاسْتَنَّ بِهِ",
+    "english": "ʿAbd al-Raḥmān ibn Abī Bakr entered upon the Prophet (peace and blessings be upon him) while I was supporting him against my chest. ʿAbd al-Raḥmān had a fresh siwāk that he was using, and the Messenger of Allah (peace and blessings be upon him) looked intently at it. So I took the siwāk, chewed and softened its end, and gave it to the Prophet (peace and blessings be upon him), and he cleaned his teeth with it.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 19 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 20,
+    "title": "The Siwāk Is Preferred at All Times",
+    "arabic": "أَتَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ يَسْتَنُّ بِسِوَاكٍ رَطْبٍ ، قَالَ : وَطَرَفُ السِّوَاكِ عَلَى لِسَانِهِ وَهُوَ يَقُولُ : أُعْ أُعْ ، وَالسِّوَاكُ فِي فِيهِ كَأَنَّهُ يَتَهَوَّعُ",
+    "english": "I came to the Prophet (peace and blessings be upon him) while he was cleaning his teeth with a fresh siwāk. The tip of the siwāk was on his tongue, and he was saying 'Uʿ, uʿ,' with the siwāk in his mouth, as if he were retching.",
+    "reference": "Abū Mūsā al-Ashʿarī (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 20 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 21,
+    "title": "Wiping Over Leather Socks (Khuffayn)",
+    "arabic": "كُنْتُ مَعَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي سَفَرٍ فَأَهْوَيْتُ لأَنْزِعَ خُفَّيْهِ فَقَالَ : دَعْهُمَا فَإِنِّي أَدْخَلْتُهُمَا طَاهِرَتَيْنِ ، فَمَسَحَ عَلَيْهِمَا",
+    "english": "I was with the Prophet (peace and blessings be upon him) on a journey, so I bent down to remove his leather socks (khuffayn). He said: 'Leave them, for I put them on while both feet were pure (in a state of wuḍūʾ).' Then he wiped over them.",
+    "reference": "Al-Mughīrah ibn Shuʿbah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 21 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 22,
+    "title": "What Invalidates Ablution: Madhī (Pre-seminal Fluid)",
+    "arabic": "كُنْتُ رَجُلاً مَذَّاءً فَأَمَرْتُ رَجُلاً أَنْ يَسْأَلَ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لِمَكَانِ ابْنَتِهِ ، فَسَأَلَ فَقَالَ : تَوَضَّأْ وَاغْسِلْ ذَكَرَكَ",
+    "english": "I was a man who frequently experienced pre-seminal fluid (madhī), so I asked a man to inquire of the Prophet (peace and blessings be upon him) due to my position as the husband of his daughter. He asked him, and the Prophet said: 'Perform ablution (wuḍūʾ) and wash your private part.'",
+    "reference": "ʿAlī ibn Abī Ṭālib (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 22 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 23,
+    "title": "Doubting Whether Ablution Was Broken During Prayer",
+    "arabic": "شُكِيَ إِلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ الرَّجُلُ يُخَيَّلُ إِلَيْهِ أَنَّهُ يَجِدُ الشَّيْءَ فِي الصَّلاَةِ ، فَقَالَ : لاَ يَنْصَرِفْ حَتَّى يَسْمَعَ صَوْتاً أَوْ يَجِدَ رِيحاً",
+    "english": "It was complained to the Prophet (peace and blessings be upon him) about a man who imagines that he feels something (passing wind) during prayer. He said: 'He should not leave (his prayer) until he hears a sound or notices an odor.'",
+    "reference": "ʿAbbād ibn Tamīm (from his uncle, ʿAbdullāh ibn Zayd) (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 23 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 24,
+    "title": "Sprinkling Water on a Baby Boy's Urine",
+    "arabic": "أُتِيَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِصَبِيٍّ فَبَالَ عَلَى ثَوْبِهِ ، فَدَعَا بِمَاءٍ فَأَتْبَعَهُ إِيَّاهُ",
+    "english": "A baby boy was brought to the Prophet (peace and blessings be upon him), and he urinated on his garment. The Prophet called for water and poured it over the spot (without scrubbing or washing it thoroughly).",
+    "reference": "Umm Qays bint Miḥṣan (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 24 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 25,
+    "title": "Pouring Water on Urine in the Mosque",
+    "arabic": "جَاءَ أَعْرَابِيٌّ فَبَالَ فِي طَائِفَةِ الْمَسْجِدِ ، فَزَجَرَهُ النَّاسُ ، فَنَهَاهُمُ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ، فَلَمَّا قَضَى بَوْلَهُ أَمَرَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِذَنُوبٍ مِنْ مَاءٍ فَأُهْرِيقَ عَلَيْهِ",
+    "english": "A Bedouin came and urinated in a corner of the mosque, so the people rebuked him, but the Prophet (peace and blessings be upon him) forbade them. When he finished urinating, the Prophet (peace and blessings be upon him) ordered a bucket of water to be poured over it.",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 25 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 26,
+    "title": "The Prophet's Description of Ghusl (Ritual Bath)",
+    "arabic": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا اغْتَسَلَ مِنَ الْجَنَابَةِ بَدَأَ فَغَسَلَ يَدَيْهِ ، ثُمَّ يُفْرِغُ بِيَمِينِهِ عَلَى شِمَالِهِ فَيَغْسِلُ فَرْجَهُ ، ثُمَّ يَتَوَضَّأُ وُضُوءَهُ لِلصَّلاَةِ ، ثُمَّ يَأْخُذُ الْمَاءَ فَيُدْخِلُ أَصَابِعَهُ فِي أُصُولِ الشَّعْرِ ، حَتَّى إِذَا رَأَى أَنْ قَدِ اسْتَبْرَأَ حَفَنَ عَلَى رَأْسِهِ ثَلاَثَ حَفَنَاتٍ ، ثُمَّ أَفَاضَ عَلَى سَائِرِ جَسَدِهِ ، ثُمَّ غَسَلَ رِجْلَيْهِ",
+    "english": "When the Messenger of Allah (peace and blessings be upon him) performed a ritual bath (ghusl) from major impurity (janābah), he would start by washing his hands. Then he would pour water with his right hand onto his left and wash his private part. Then he would perform ablution (wuḍūʾ) as he did for prayer. Then he would take water and run his fingers through the roots of his hair until, when he saw that it had reached the skin, he poured three handfuls of water over his head. Then he poured water over the rest of his body, and finally he washed his feet.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 26 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 27,
+    "title": "Another Narration of the Prophet's Ghusl (Maymūnah)",
+    "arabic": "وَضَعْتُ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ غُسْلاً يَغْتَسِلُ بِهِ مِنَ الْجَنَابَةِ ، فَأَفْرَغَ بِيَمِينِهِ عَلَى شِمَالِهِ مَرَّتَيْنِ أَوْ ثَلاَثاً ، ثُمَّ أَفْرَغَ عَلَى فَرْجِهِ فَغَسَلَهُ بِشِمَالِهِ ، ثُمَّ ضَرَبَ بِيَدِهِ الأَرْضَ أَوِ الْحَائِطَ مَرَّتَيْنِ أَوْ ثَلاَثاً ، ثُمَّ مَضْمَضَ وَاسْتَنْشَقَ ، ثُمَّ غَسَلَ وَجْهَهُ وَذِرَاعَيْهِ ، ثُمَّ أَفَاضَ عَلَى رَأْسِهِ الْمَاءَ ، ثُمَّ غَسَلَ جَسَدَهُ ، ثُمَّ تَنَحَّى فَغَسَلَ رِجْلَيْهِ",
+    "english": "I prepared water for the Prophet (peace and blessings be upon him) to perform ghusl from major impurity. He poured water with his right hand onto his left two or three times, then poured water over his private part and washed it with his left hand. Then he struck the ground or the wall with his hand two or three times, then rinsed his mouth and inhaled water into his nose, then washed his face and forearms, then poured water over his head, then washed his body, then moved aside and washed his feet.",
+    "reference": "Maymūnah bint al-Ḥārith (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 27 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 28,
+    "title": "Using Sand or Earth After Ghusl for Cleanliness",
+    "arabic": "فَأَتَيْتُهُ بِخِرْقَةٍ فَلَمْ يُرِدْهَا ، وَجَعَلَ يَنْفُضُ الْمَاءَ بِيَدِهِ",
+    "english": "So I brought him a cloth (to dry himself), but he did not want it, and instead began brushing the water off with his hand.",
+    "reference": "Maymūnah bint al-Ḥārith (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 28 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 29,
+    "title": "Sleeping in a State of Major Impurity (Janābah)",
+    "arabic": "يَا رَسُولَ اللَّهِ ، أَيَرْقُدُ أَحَدُنَا وَهُوَ جُنُبٌ ؟ قَالَ : نَعَمْ ، إِذَا تَوَضَّأَ أَحَدُكُمْ فَلْيَرْقُدْ",
+    "english": "ʿUmar said: 'O Messenger of Allah, may one of us sleep while in a state of major impurity (junub)?' He replied: 'Yes, if one of you performs ablution (wuḍūʾ), then let him sleep.'",
+    "reference": "ʿAbdullāh ibn ʿUmar (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 29 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 30,
+    "title": "Ghusl Is Required When Sexual Emission Occurs",
+    "arabic": "سَأَلَتْ أُمُّ سُلَيْمٍ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَتْ : يَا رَسُولَ اللَّهِ ، إِنَّ اللَّهَ لاَ يَسْتَحِي مِنَ الْحَقِّ ، فَهَلْ عَلَى الْمَرْأَةِ مِنْ غُسْلٍ إِذَا احْتَلَمَتْ ؟ قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ : نَعَمْ ، إِذَا رَأَتِ الْمَاءَ",
+    "english": "Umm Sulaym asked the Messenger of Allah (peace and blessings be upon him): 'O Messenger of Allah, indeed Allah is not shy of the truth. Is a woman required to perform ghusl if she has a wet dream?' The Prophet (peace and blessings be upon him) said: 'Yes, if she sees fluid (water).'",
+    "reference": "Umm Salamah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 30 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 31,
+    "title": "Purifying Semen (Manī) from Garments",
+    "arabic": "كُنْتُ أَغْسِلُ الْجَنَابَةَ مِنْ ثَوْبِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ، فَيَخْرُجُ إِلَى الصَّلاَةِ ، وَإِنَّ بُقَعَ الْمَاءِ فِي ثَوْبِهِ",
+    "english": "I used to wash the trace of semen (janābah) from the garment of the Prophet (peace and blessings be upon him), and he would go out to prayer with the wet spots of water still on his garment.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 31 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 32,
+    "title": "Ghusl When Intimate Relations Occur (Even Without Emission)",
+    "arabic": "إِذَا جَلَسَ بَيْنَ شُعَبِهَا الأَرْبَعِ ، ثُمَّ جَهَدَهَا ، فَقَدْ وَجَبَ الْغُسْلُ",
+    "english": "When a man sits between a woman's four limbs (has intercourse with her) and exerts himself, then ghusl (ritual bath) becomes obligatory.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 32 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 33,
+    "title": "The Ruling of Tayammum (Dry Ablution)",
+    "arabic": "أُعْطِيتُ خَمْساً لَمْ يُعْطَهُنَّ أَحَدٌ قَبْلِي : نُصِرْتُ بِالرُّعْبِ مَسِيرَةَ شَهْرٍ ، وَجُعِلَتْ لِيَ الأَرْضُ مَسْجِداً وَطَهُوراً ، فَأَيُّمَا رَجُلٍ مِنْ أُمَّتِي أَدْرَكَتْهُ الصَّلاَةُ فَلْيُصَلِّ",
+    "english": "I have been given five things which were not given to anyone before me: I was supported with awe (in the hearts of enemies) at a distance of a month's journey; the earth was made for me a place of prayer and a means of purification, so wherever a man of my nation is when the time for prayer arrives, let him pray...",
+    "reference": "Jābir ibn ʿAbdillāh (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 33 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 34,
+    "title": "How to Perform Tayammum (Wiping the Face and Hands)",
+    "arabic": "جَاءَ رَجُلٌ إِلَى عُمَرَ بْنِ الْخَطَّابِ فَقَالَ : إِنِّي أَجْنَبْتُ فَلَمْ أَجِدِ الْمَاءَ ، فَقَالَ عَمَّارُ بْنُ يَاسِرٍ لِعُمَرَ بْنِ الْخَطَّابِ : أَمَا تَذْكُرُ أَنَّا كُنَّا فِي سَفَرٍ أَنَا وَأَنْتَ ، فَأَمَّا أَنْتَ فَلَمْ تُصَلِّ ، وَأَمَّا أَنَا فَتَمَعَّكْتُ فَصَلَّيْتُ ، فَذَكَرْتُ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَ : إِنَّمَا كَانَ يَكْفِيكَ هَكَذَا ، فَضَرَبَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِكَفَّيْهِ الأَرْضَ وَنَفَخَ فِيهِمَا ثُمَّ مَسَحَ بِهِمَا وَجْهَهُ وَكَفَّيْهِ",
+    "english": "A man came to ʿUmar ibn al-Khaṭṭāb and said: 'I entered a state of major impurity (janābah) and could not find water.' ʿAmmār ibn Yāsir said to ʿUmar: 'Do you not remember when you and I were on a journey? As for you, you did not pray; and as for me, I rolled in the dust and prayed. I mentioned that to the Prophet (peace and blessings be upon him), and he said: It would have been enough for you to do like this—and the Prophet struck the ground with his palms, blew on them, and then wiped his face and hands with them.'",
+    "reference": "ʿAmmār ibn Yāsir (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 34 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 35,
+    "title": "Waiting for Water vs. Performing Tayammum",
+    "arabic": "إِنَّا كُنَّا مَعَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي بَعْضِ أَسْفَارِهِ فَانْقَطَعَ عِقْدٌ لِي ، فَأَقَامَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَلَى الْتِمَاسِهِ وَأَقَامَ النَّاسُ مَعَهُ ، وَلَيْسُوا عَلَى مَاءٍ ، فَأُنْزِلَتْ آيَةُ التَّيَمُّمِ",
+    "english": "We were with the Prophet (peace and blessings be upon him) on one of his journeys when a necklace of mine broke. The Messenger of Allah (peace and blessings be upon him) stopped to look for it, and the people stopped with him, though they had no water. Then the verse of tayammum (dry ablution) was revealed.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 35 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 41,
+    "title": "The Times of the Five Daily Prayers (Gabriel's Imamate)",
+    "arabic": "أَمَّنِي جِبْرِيلُ عَلَيْهِ السَّلاَمُ عِنْدَ الْبَيْتِ مَرَّتَيْنِ ، فَصَلَّى الظُّهْرَ حِينَ زَالَتِ الشَّمْسُ وَكَانَتْ قَدْرَ الشِّرَاكِ ، وَصَلَّى الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ ، وَصَلَّى الْمَغْرِبَ حِينَ وَجَبَتِ الشَّمْسُ وَأَفْطَرَ الصَّائِمُ ، وَصَلَّى الْعِشَاءَ حِينَ غَابَ الشَّفَقُ ، وَصَلَّى الْفَجْرَ حِينَ طَلَعَ الْفَجْرُ وَحَرُمَ الطَّعَامُ عَلَى الصَّائِمِ",
+    "english": "Jibrīl (peace be upon him) led me in prayer at the Kaʿbah twice: he prayed Ẓuhr when the sun declined past its zenith (about the length of a sandal strap), ʿAṣr when a thing's shadow equaled its length, Maghrib when the sun set and the fasting person breaks his fast, ʿIshāʾ when twilight disappeared, and Fajr when dawn broke and food became forbidden to the fasting person.",
+    "reference": "Abū Masʿūd al-Anṣārī (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 41 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 42,
+    "title": "Praying Ẓuhr Early in Severe Heat",
+    "arabic": "إِذَا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بِالصَّلاَةِ ، فَإِنَّ شِدَّةَ الْحَرِّ مِنْ فَيْحِ جَهَنَّمَ",
+    "english": "When the heat becomes severe, delay the prayer (Ẓuhr) until it cools down, for severe heat is from the breath (blast) of Hellfire.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 42 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 43,
+    "title": "Catching One Rakʿah of Fajr or ʿAṣr in Time",
+    "arabic": "مَنْ أَدْرَكَ رَكْعَةً مِنَ الصَّلاَةِ فَقَدْ أَدْرَكَ الصَّلاَةَ",
+    "english": "Whoever catches one rakʿah (unit) of the prayer before its time ends has caught the prayer.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 43 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 44,
+    "title": "Prohibition of Praying at Forbidden Times",
+    "arabic": "لاَ صَلاَةَ بَعْدَ الصُّبْحِ حَتَّى تَرْتَفِعَ الشَّمْسُ ، وَلاَ صَلاَةَ بَعْدَ الْعَصْرِ حَتَّى تَغِيبَ الشَّمْسُ",
+    "english": "There is no prayer after Ṣubḥ (Fajr) until the sun rises, and no prayer after ʿAṣr until the sun sets.",
+    "reference": "Abū Saʿīd al-Khudrī (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 44 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 45,
+    "title": "Missing Prayer Due to Sleep or Forgetfulness",
+    "arabic": "مَنْ نَسِيَ صَلاَةً فَلْيُصَلِّ إِذَا ذَكَرَهَا ، لاَ كَفَّارَةَ لَهَا إِلاَّ ذَلِكَ",
+    "english": "Whoever forgets a prayer, let him pray it as soon as he remembers it; there is no expiation for it except that.",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 45 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 46,
+    "title": "The Wording of the Adhān (Even Numbers) and Iqāmah (Odd Numbers)",
+    "arabic": "أُمِرَ بِلاَلٌ أَنْ يَشْفَعَ الأَذَانَ ، وَأَنْ يُوتِرَ الإِقَامَةَ ، إِلاَّ الإِقَامَةَ",
+    "english": "Bilāl was commanded to make the phrases of the adhān even (repeated) and the phrases of the iqāmah odd (single), except for 'Qad qāmati ṣ-ṣalāh.'",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 46 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 47,
+    "title": "Responding to the Mu'adhdhin",
+    "arabic": "إِذَا سَمِعْتُمُ الْمُؤَذِّنَ فَقُولُوا مِثْلَ مَا يَقُولُ ، ثُمَّ صَلُّوا عَلَيَّ ، فَإِنَّهُ مَنْ صَلَّى عَلَيَّ صَلاَةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْراً",
+    "english": "When you hear the mu'adhdhin, repeat what he says. Then send blessings upon me, for whoever sends one blessing upon me, Allah will send ten blessings upon him.",
+    "reference": "ʿAbdullāh ibn ʿAmr ibn al-ʿĀṣ (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 47 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 48,
+    "title": "Starting the Prayer with Takbīrat al-Iḥrām",
+    "arabic": "إِذَا قُمْتَ إِلَى الصَّلاَةِ فَأَسْبِغِ الْوُضُوءَ ، ثُمَّ اسْتَقْبِلِ الْقِبْلَةَ فَكَبِّرْ ، ثُمَّ اقْرَأْ مَا تَيَسَّرَ مَعَكَ مِنَ الْقُرْآنِ",
+    "english": "When you stand for prayer, perform ablution (wuḍūʾ) thoroughly, then face the Qiblah and say 'Allāhu Akbar,' then recite whatever is easy for you of the Qur'an.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 48 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 49,
+    "title": "Raising the Hands in Prayer",
+    "arabic": "رَأَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَرْفَعُ يَدَيْهِ حَذْوَ مَنْكِبَيْهِ إِذَا افْتَتَحَ الصَّلاَةَ ، وَإِذَا كَبَّرَ لِلرُّكُوعِ ، وَإِذَا رَفَعَ رَأْسَهُ مِنَ الرُّكُوعِ",
+    "english": "I saw the Prophet (peace and blessings be upon him) raise his hands level with his shoulders when beginning the prayer, when saying takbīr to bow (rukūʿ), and when raising his head from bowing.",
+    "reference": "ʿAbdullāh ibn ʿUmar (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 49 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 50,
+    "title": "Placing the Right Hand Over the Left Hand",
+    "arabic": "كَانَ النَّاسُ يُؤْمَرُونَ أَنْ يَضَعَ الرَّجُلُ الْيَدَ الْيُمْنَى عَلَى ذِرَاعِهِ الْيُسْرَى فِي الصَّلاَةِ",
+    "english": "The people were commanded that a man should place his right hand over his left forearm in prayer.",
+    "reference": "Sahl ibn Saʿd (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 50 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 51,
+    "title": "Reciting Al-Fātiḥah in Every Rakʿah",
+    "arabic": "لاَ صَلاَةَ لِمَنْ لَمْ يَقْرَأْ بِفَاتِحَةِ الْكِتَابِ",
+    "english": "There is no prayer for the one who does not recite the Opening of the Book (Al-Fātiḥah).",
+    "reference": "ʿUbādah ibn al-Ṣāmit (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 51 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 52,
+    "title": "Saying Āmīn After the Imam Recites Al-Fātiḥah",
+    "arabic": "إِذَا أَمَّنَ الإِمَامُ فَأَمِّنُوا ، فَإِنَّهُ مَنْ وَافَقَ تَأْمِينُهُ تَأْمِينَ الْمَلاَئِكَةِ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+    "english": "When the imam says 'Āmīn,' say 'Āmīn,' for whoever's 'Āmīn' coincides with that of the angels will have his past sins forgiven.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 52 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 53,
+    "title": "Pausing Briefly After Takbīrat al-Iḥrām",
+    "arabic": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا كَبَّرَ فِي الصَّلاَةِ سَكَتَ هَنِيئَةً قَبْلَ أَنْ يَقْرَأَ ، فَقُلْتُ : يَا رَسُولَ اللَّهِ ، بِأَبِي أَنْتَ وَأُمِّي ، أَرَأَيْتَ سُكُوتَكَ بَيْنَ التَّكْبِيرِ وَالْقِرَاءَةِ مَا تَقُولُ ؟ قَالَ : أَقُولُ : اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ...",
+    "english": "When the Messenger of Allah (peace and blessings be upon him) said the opening takbīr in prayer, he would pause briefly before reciting. I asked: 'O Messenger of Allah, may my father and mother be sacrificed for you, what do you say during your silence between the takbīr and the recitation?' He said: 'I say: O Allah, distance me from my sins...'",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 53 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 54,
+    "title": "Reciting Clearly in Maghrib and ʿIshāʾ",
+    "arabic": "سَمِعْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقْرَأُ فِي الْمَغْرِبِ بِالطُّورِ",
+    "english": "I heard the Prophet (peace and blessings be upon him) recite Sūrah aṭ-Ṭūr in the Maghrib prayer.",
+    "reference": "Jubayr ibn Muṭʿim (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 54 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 55,
+    "title": "Reciting Sūrah al-Jumuʿah and al-Munāfiqūn on Friday",
+    "arabic": "كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقْرَأُ فِي الْجُمُعَةِ فِي صَلاَةِ الْفَجْرِ : الم تَنْزِيلُ السَّجْدَةِ ، وَهَلْ أَتَى عَلَى الإِنْسَانِ ، وَأَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ يَقْرَأُ فِي صَلاَةِ الْجُمُعَةِ سُورَةَ الْجُمُعَةِ وَالْمُنَافِقِينَ",
+    "english": "In the Fajr prayer on Friday, the Prophet (peace and blessings be upon him) used to recite Sūrah as-Sajdah and Sūrah al-Insān; and in the Friday (Jumuʿah) prayer, he used to recite Sūrah al-Jumuʿah and Sūrah al-Munāfiqūn.",
+    "reference": "Abū Hurayrah & Ibn ʿAbbās (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 55 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 56,
+    "title": "Tranquility and Stillness in Rukūʿ and Sujūd",
+    "arabic": "إِذَا رَكَعْتَ فَأَمْكِنْ يَدَيْكَ مِنْ رُكْبَتَيْكَ ، وَإِذَا سَجَدْتَ فَأَمْكِنْ جَبْهَتَكَ ، وَإِذَا رَفَعْتَ فَاسْتَوِ حَتَّى يَرْجِعَ الْعِظَامُ إِلَى عِظَامِهَا",
+    "english": "When you bow (rukūʿ), place your hands firmly on your knees; when you prostrate (sujūd), place your forehead firmly on the ground; and when you rise, straighten up until every bone returns to its place.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 56 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 57,
+    "title": "Supplication During Rukūʿ and Sujūd",
+    "arabic": "كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُكْثِرُ أَنْ يَقُولَ فِي رُكُوعِهِ وَسُجُودِهِ : سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ ، اللَّهُمَّ اغْفِرْ لِي",
+    "english": "The Prophet (peace and blessings be upon him) frequently said in his bowing (rukūʿ) and prostration (sujūd): 'Glory be to You, O Allah, our Lord, and praise be to You. O Allah, forgive me.'",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 57 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 58,
+    "title": "Saying 'Rabbanā wa laka al-Ḥamd' Upon Rising from Rukūʿ",
+    "arabic": "إِذَا قَالَ الإِمَامُ : سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ، فَقُولُوا : اللَّهُمَّ رَبَّنَا لَكَ الْحَمْدُ ، فَإِنَّهُ مَنْ وَافَقَ قَوْلُهُ قَوْلَ الْمَلاَئِكَةِ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+    "english": "When the imam says: 'Allah hears whoever praises Him,' say: 'O Allah, our Lord, to You belongs all praise.' For whoever's words coincide with those of the angels will have his past sins forgiven.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 58 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+{
+    "id": 59,
+    "title": "Prostrating on Seven Bodily Limbs",
+    "arabic": "أُمِرْنَا أَنْ نَسْجُدَ عَلَى سَبْعَةِ أَعْظُمٍ : عَلَى الْجَبْهَةِ - وَأَشَارَ بِيَدِهِ إِلَى أَنْفِهِ - وَالْيَدَيْنِ ، وَالرِّكْبَتَيْنِ ، وَأَطْرَافِ الْقَدَمَيْنِ ، وَلاَ نَكْفِتَ الثِّيَابَ وَلاَ الشَّعَرَ",
+    "english": "We were commanded to prostrate on seven bones (limbs): the forehead — and he pointed with his hand to his nose — the two hands, the two knees, and the tips of the two feet; and not to gather up our garments or hair.",
+    "reference": "ʿAbdullāh ibn ʿAbbās (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 59 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 60,
+    "title": "Keeping the Forearms Off the Ground in Sujūd",
+    "arabic": "اعْتَدِلُوا فِي السُّجُودِ ، وَلاَ يَبْسُطْ أَحَدُكُمْ ذِرَاعَيْهِ انْبِسَاطَ الْكَلْبِ",
+    "english": "Be upright and balanced in prostration, and let none of you spread his forearms flat on the ground like a dog.",
+    "reference": "Anas ibn Mālik (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh, Hadith 60 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 61,
+    "title": "Sitting for Tashahhud and Invoking Blessings",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration on reciting the tashahhud (testimony of faith) and invoking blessings upon the Prophet in the seated posture of prayer.",
+    "reference": "ʿAbdullāh ibn Masʿūd (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh (Agreed upon)"
+  },
+  {
+    "id": 62,
+    "title": "Concluding Prayer with Salām",
+    "arabic": "",
+    "english": "Summarized from the narration describing the Prophet's practice of ending prayer with greetings of peace (taslīm) while seated.",
+    "reference": "ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh (Agreed upon)"
+  },
+  {
+    "id": 63,
+    "title": "Following the Imām Without Racing Ahead",
+    "arabic": "",
+    "english": "Summarized from the warning against moving ahead of or lagging behind the imām during transitions in congregational prayer.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh (Agreed upon)"
+  },
+  {
+    "id": 64,
+    "title": "Virtue of Congregational Prayer",
+    "arabic": "",
+    "english": "Summarized from the narration stating that praying in congregation multiplies the reward compared to praying alone.",
+    "reference": "ʿAbdullāh ibn ʿUmar (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh (Agreed upon)"
+  },
+  {
+    "id": 65,
+    "title": "When to Stand for Iqāmah",
+    "arabic": "",
+    "english": "Summarized from the guidance on standing for prayer once the call to establish it begins, without rushing.",
+    "reference": "Abū Qatādah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṣalāh (Agreed upon)"
+  },
+  {
+    "id": 66,
+    "title": "Shortening Prayer During Travel",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration describing the concession to shorten four-rak'ah prayers while traveling.",
+    "reference": "Ya'la ibn Umayyah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 67,
+    "title": "Combining Prayers on a Journey",
+    "arabic": "",
+    "english": "Summarized from the narration on combining Dhuhr with 'Asr or Maghrib with 'Isha during travel when needed.",
+    "reference": "Ibn 'Abbas (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 68,
+    "title": "Prayer of Fear (Salat al-Khawf)",
+    "arabic": "",
+    "english": "Summarized from the guidance on adapting congregational prayer formations during conditions of danger.",
+    "reference": "Sahl ibn Abi Hathmah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 69,
+    "title": "Friday Prayer (Jumu'ah) Bath and Early Arrival",
+    "arabic": "",
+    "english": "Summarized from the narration encouraging ghusl, good adornment, and arriving early for Friday prayer.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 70,
+    "title": "Listening Attentively to the Khutbah",
+    "arabic": "",
+    "english": "Summarized from the warning against idle speech or distracting actions while the imam delivers the Friday sermon.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 71,
+    "title": "Supplication During the Friday Khutbah (Rain)",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration in which a man asked the Prophet during the Friday sermon to supplicate for rain.",
+    "reference": "Anas ibn Malik (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 72,
+    "title": "Eid Prayers and Takbirat",
+    "arabic": "",
+    "english": "Summarized from the narration describing going out to the Eid prayer ground and the Prophet's guidance on the Eid gathering.",
+    "reference": "Umm 'Atiyyah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 73,
+    "title": "Eclipse Prayer (Salat al-Kusuf)",
+    "arabic": "",
+    "english": "Summarized from the narration on performing extended prayer, remembrance, and charity during a solar or lunar eclipse.",
+    "reference": "'A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 74,
+    "title": "Prayer for Rain (Salat al-Istisqa)",
+    "arabic": "",
+    "english": "Summarized from the narration describing going out humbly to ask Allah for rain and reversing the cloak as part of the supplication.",
+    "reference": "'Abdullah ibn Zayd (RA) • 'Umdat al-Ahkam, Kitab al-Salah (Agreed upon)"
+  },
+  {
+    "id": 75,
+    "title": "Visiting the Sick and Preparing for Funerals",
+    "arabic": "",
+    "english": "Summarized from the narration on the duties owed to a fellow Muslim, including visiting the sick and following funeral processions.",
+    "reference": "Al-Bara' ibn 'Azib (RA) • 'Umdat al-Ahkam, Kitab al-Jana'iz (Agreed upon)"
+  },
+  {
+    "id": 76,
+    "title": "Washing the Deceased and Shrouding",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration on the instructions given for washing, shrouding, and preparing the deceased for burial.",
+    "reference": "Umm 'Atiyyah (RA) • 'Umdat al-Ahkam, Kitab al-Jana'iz (Agreed upon)"
+  },
+  {
+    "id": 77,
+    "title": "Funeral Prayer at the Grave or Musalla",
+    "arabic": "",
+    "english": "Summarized from the narration describing the Prophet's practice of leading the funeral prayer and standing with the congregation.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Jana'iz (Agreed upon)"
+  },
+  {
+    "id": 78,
+    "title": "Standing for a Passing Funeral Procession",
+    "arabic": "",
+    "english": "Summarized from the narration on showing respect when a funeral procession passes by.",
+    "reference": "Jabir ibn 'Abdullah (RA) • 'Umdat al-Ahkam, Kitab al-Jana'iz (Agreed upon)"
+  },
+  {
+    "id": 79,
+    "title": "Prohibition of Building Over Graves",
+    "arabic": "",
+    "english": "Summarized from the narration prohibiting turning graves into mosques or raising structures over them.",
+    "reference": "'A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Jana'iz (Agreed upon)"
+  },
+  {
+    "id": 80,
+    "title": "Obligatory Zakah on Wealth and Crops",
+    "arabic": "",
+    "english": "Summarized from the narration outlining the foundational rulings on zakah and the minimum thresholds (nisab) for charity.",
+    "reference": "'Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Zakah (Agreed upon)"
+  },
+  {
+    "id": 81,
+    "title": "Zakah on Silver, Gold, and Trade Goods",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration on the obligatory charity rate and thresholds for precious metals and wealth.",
+    "reference": "'Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Zakah (Agreed upon)"
+  },
+  {
+    "id": 82,
+    "title": "Giving Zakah to Eligible Relatives and Neighbors",
+    "arabic": "",
+    "english": "Summarized from the narration on prioritizing eligible family members and those in immediate need when distributing charity.",
+    "reference": "Zaynab, wife of 'Abdullah ibn Mas'ud (RA) • 'Umdat al-Ahkam, Kitab al-Zakah (Agreed upon)"
+  },
+  {
+    "id": 83,
+    "title": "Zakat al-Fitr Obligation and Timing",
+    "arabic": "",
+    "english": "Summarized from the narration specifying Zakat al-Fitr as an obligation on every Muslim before the Eid prayer.",
+    "reference": "'Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Zakah (Agreed upon)"
+  },
+  {
+    "id": 84,
+    "title": "Virtue of Voluntary Charity and Righteousness",
+    "arabic": "",
+    "english": "Summarized from the narration encouraging generosity and noting the reward of giving without ostentation.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Zakah (Agreed upon)"
+  },
+  {
+    "id": 85,
+    "title": "Beginning the Fast of Ramadan with the Crescent",
+    "arabic": "",
+    "english": "Summarized from the guidance on fasting with the sighting of the Ramadan crescent and breaking the fast with the Shawwal crescent.",
+    "reference": "'Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 86,
+    "title": "Pre-Dawn Meal (Suhur) and Blessing",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration encouraging suhur before dawn because of the blessing it contains.",
+    "reference": "Anas ibn Malik (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 87,
+    "title": "Hastening to Break the Fast at Sunset",
+    "arabic": "",
+    "english": "Summarized from the guidance to break the fast promptly once sunset is confirmed.",
+    "reference": "Sahl ibn Sa'd (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 88,
+    "title": "Eating or Drinking Out of Forgetfulness While Fasting",
+    "arabic": "",
+    "english": "Summarized from the narration stating that a fasting person who eats or drinks forgetfully should complete the fast, as Allah fed and gave them drink.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 89,
+    "title": "Fasting During Travel and Making Up Days",
+    "arabic": "",
+    "english": "Summarized from the narration on choosing between fasting or breaking the fast while traveling and making up missed days later.",
+    "reference": "'A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 90,
+    "title": "Night Prayer (Qiyam) in Ramadan and Laylat al-Qadr",
+    "arabic": "",
+    "english": "Summarized from the narration promising forgiveness of past sins for standing in prayer during Ramadan with faith and seeking reward.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 91,
+    "title": "I'tikaf in the Last Ten Nights of Ramadan",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration describing the Prophet's practice of observing i'tikaf in the mosque during the last ten nights of Ramadan.",
+    "reference": "A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Siyam (Agreed upon)"
+  },
+  {
+    "id": 92,
+    "title": "Obligation of Hajj Once in a Lifetime",
+    "arabic": "",
+    "english": "Summarized from the narration stating that Hajj is obligatory upon those who have the means, as conveyed in the Prophet's sermon.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 93,
+    "title": "Miqat Boundaries and Entering Ihram",
+    "arabic": "",
+    "english": "Summarized from the narration specifying the entry points (mawaqit) where pilgrims assume ihram according to their direction of travel.",
+    "reference": "Abdullah ibn 'Abbas (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 94,
+    "title": "Talbiyah and Declarations of Ihram",
+    "arabic": "",
+    "english": "Summarized from the narration describing the wording of the talbiyah recited when entering the state of ihram.",
+    "reference": "Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 95,
+    "title": "Tawaf Around the Ka'bah and Ramal",
+    "arabic": "",
+    "english": "Summarized from the narration on circumambulating the Ka'bah and the brisk pace (ramal) observed in the opening circuits.",
+    "reference": "Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 96,
+    "title": "Sa'i Between Safa and Marwah",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration describing the Prophet's walk and brisk pace between Safa and Marwah as part of Hajj and 'Umrah.",
+    "reference": "'A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 97,
+    "title": "Standing at Arafah and Muzdalifah",
+    "arabic": "",
+    "english": "Summarized from the narration on the rites of standing in supplication at Arafah and spending the night at Muzdalifah.",
+    "reference": "Jabir ibn 'Abdullah (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 98,
+    "title": "Stoning the Jamarat and Sacrifice on Yawm al-Nahr",
+    "arabic": "",
+    "english": "Summarized from the narration on throwing pebbles at Jamrat al-'Aqabah, offering the sacrifice, and shaving or trimming the hair.",
+    "reference": "'Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 99,
+    "title": "Farewell Tawaf (Tawaf al-Wada')",
+    "arabic": "",
+    "english": "Summarized from the instruction to make circumambulation of the Ka'bah the final act before departing Makkah, with concessions for menstruating women.",
+    "reference": "Ibn 'Abbas (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 100,
+    "title": "Virtue of Pilgrimage and Seeking Forgiveness",
+    "arabic": "",
+    "english": "Summarized from the narration on the reward of an accepted Hajj and 'Umrah in removing sins and renewing devotion.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Hajj (Agreed upon)"
+  },
+  {
+    "id": 101,
+    "title": "Etiquette of Buying and Selling in the Market",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration encouraging honesty, fair dealing, and avoiding deception in commercial transactions.",
+    "reference": "Hakim ibn Hizam (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 102,
+    "title": "Prohibition of Riba (Usury) and Unlawful Gains",
+    "arabic": "",
+    "english": "Summarized from the narration prohibiting interest-based transactions and emphasizing lawful earnings.",
+    "reference": "Jabir ibn 'Abdullah (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+ {
+    "id": 103,
+    "title": "Option to Cancel Before Parting (Khiyar al-Majlis)",
+    "arabic": "",
+    "english": "Summarized from the guidance granting buyer and seller the option to finalize or cancel a sale before separating.",
+    "reference": "Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 104,
+    "title": "Selling Unripe Fruit and Speculative Sales",
+    "arabic": "",
+    "english": "Summarized from the narration restricting sales involving unripe crops or uncertainty until soundness is clear.",
+    "reference": "Abdullah ibn 'Umar (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 105,
+    "title": "Salam (Advance Payment) Contracts with Clear Terms",
+    "arabic": "",
+    "english": "Summarized from the narration permitting advance payment for specified goods with defined measure, weight, and delivery time.",
+    "reference": "Ibn 'Abbas (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 106,
+    "title": "Partnership and Profit-Sharing in Trade",
+    "arabic": "",
+    "english": "Summarized from the agreed-upon narration on fairness, transparency, and mutual consent in joint business ventures.",
+    "reference": "Al-Sa'ib ibn Abi al-Sa'ib (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 107,
+    "title": "Repaying Debts Promptly and Gracefully",
+    "arabic": "",
+    "english": "Summarized from the narration praising good repayment of debts and granting leniency to those in hardship.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 108,
+    "title": "Prohibition of Hoarding Essentials (Ihtikar)",
+    "arabic": "",
+    "english": "Summarized from the guidance against withholding necessities from the market to drive up prices.",
+    "reference": "Ma'mar ibn 'Abdullah (RA) • 'Umdat al-Ahkam, Kitab al-Buyu' (Agreed upon)"
+  },
+  {
+    "id": 109,
+    "title": "Marriage Contract Conditions and Wali Consent",
+    "arabic": "",
+    "english": "Summarized from the narration addressing valid marriage contracts, guardianship, and mutual rights between spouses.",
+    "reference": "Abu Hurayrah (RA) • 'Umdat al-Ahkam, Kitab al-Nikah (Agreed upon)"
+  },
+  {
+    "id": 110,
+    "title": "Kindness and Fair Treatment in Family Life",
+    "arabic": "",
+    "english": "Summarized from the narration emphasizing good character, patience, and equitable treatment within the household.",
+    "reference": "'A'ishah (RA) • 'Umdat al-Ahkam, Kitab al-Nikah (Agreed upon)"
   }
 ]
