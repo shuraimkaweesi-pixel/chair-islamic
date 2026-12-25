@@ -1,1 +1,37 @@
-
+[
+  {
+    "id": 1,
+    "title": "Actions Are by Intentions",
+    "arabic": "إنما الأعمالُ بالنياتِ - وفي رواية بالنية - وإنما لكلِّ امرئٍ ما نوى ، فمن كانت هجرتُه إلى اللهِ ورسولِهِ فهجرتُه إلى اللهِ ورسولِهِ ، ومن كانت هجرتُه إلى دنيا يُصيبُها ، أو امرأةٍ يتزوجُها ، فهجرتُه إلى ما هاجر إليه",
+    "english": "Actions are but by intentions — and in another narration: by intention — and every person will have only what they intended. So whoever's migration was to Allah and His Messenger, then their migration is to Allah and His Messenger; and whoever's migration was for some worldly gain they seek, or a woman they wish to marry, then their migration is to that for which they migrated.",
+    "reference": "ʿUmar ibn al-Khaṭṭāb (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 1 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 2,
+    "title": "Ablution Is Required for Prayer",
+    "arabic": "لا يقبلُ اللهُ صلاةَ أحدِكم إذا أحدث حتى يتوضأ",
+    "english": "Allah does not accept the prayer of any one of you if he breaks his ablution (ḥadath) until he performs ablution (wuḍūʾ).",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 2 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 3,
+    "title": "Woe to the Heels from the Fire",
+    "arabic": "ويلٌ للأعقابِ من النارِ",
+    "english": "Woe to the heels from the Fire.",
+    "reference": "ʿAbdullāh ibn ʿAmr ibn al-ʿĀṣ, Abū Hurayrah, and ʿĀʾishah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 3 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 4,
+    "title": "Rinsing the Nose & Washing Hands After Sleep",
+    "arabic": "إذا توضأ أحدُكم ، فَلْيَجْعَلْ في أنفه ماءً ثم لِيَنْتَثِرْ ، ومن استجمر فليوتر ، وإذا استيقظ أحدُكم من نومه فَلْيَغْسِلْ يَدَيْهِ قبل أن يدخلَهما في الإناء ثلاثاً فإن أحدَكم لا يدري أين باتت يَدُه",
+    "english": "When any one of you performs ablution, let him put water into his nose and then blow it out. And whoever cleans himself with stones (istijmār), let him do so an odd number of times. And when any one of you wakes up from his sleep, let him wash his hands three times before dipping them into the vessel, for none of you knows where his hand spent the night.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 4 (Agreed upon by al-Bukhārī & Muslim)"
+  },
+  {
+    "id": 5,
+    "title": "Keeping Stagnant Water Clean",
+    "arabic": "لا يبولن أحدُكم في الماء الدائم الذي لا يجري ، ثم يَغْتَسِلُ منه",
+    "english": "None of you should urinate into stagnant water that does not flow, and then bathe in it.",
+    "reference": "Abū Hurayrah (RA) • ʿUmdat al-Aḥkām, Kitāb al-Ṭahārah, Hadith 5 (Agreed upon by al-Bukhārī & Muslim)"
+  }
+]
